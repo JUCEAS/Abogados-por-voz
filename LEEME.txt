@@ -1,4 +1,4 @@
-CASOS LEGALES - PROTOTIPO CON VOZ (versión 0.9)
+ABOGADOS POR VOZ (versión 1.0, de prueba)
 
 CÓMO PUBLICARLA EN GITHUB PAGES
 1. El repositorio debe ser público (Settings > General > Change visibility),
@@ -20,7 +20,8 @@ El micrófono solo funciona en una dirección https (GitHub Pages lo es).
 No funciona si abre index.html directamente desde la carpeta.
 
 ANTES DE USARLA
-- Es un prototipo: no escriba casos reales. Los datos quedan sin cifrar.
+- Use solo casos inventados mientras el servidor sea el gratis: no tiene
+  respaldo y se detiene si pasa una semana sin uso.
 - La voz puede oír mal una palabra. Lea siempre antes de guardar.
 - Los plazos los debe confirmar un abogado.
 
@@ -29,6 +30,17 @@ En Admin. están los ingresos por mes y año, los cobros y las tarifas.
 Los mínimos del arancel están en arancel.js. Es el arancel publicado en
 La Gaceta 34,403 del 29 de julio de 2017; confírmelos con el Colegio.
 La app no emite recibos ni facturas: solo guarda el número.
+
+CUENTAS
+1. Cada abogado toca "Crear una cuenta" y escribe su contraseña.
+2. El administrador la aprueba en Admin. > Cuenta.
+3. Cada quien ve solo sus casos. Para trabajar con un colega: abra el
+   caso, toque "Compartir" y escriba el correo de él. Los honorarios no
+   se comparten.
+Los datos quedan cifrados en el teléfono y con copia en la nube. Sin
+Internet se puede seguir trabajando; los cambios suben al volver la señal.
+Si olvida la contraseña, el administrador le pone otra.
+El dueño del servidor de Supabase podría leer lo guardado en la nube.
 
 CASO NUEVO
 Pide solo nombre, teléfono, número de expediente, juzgado e inicio del
@@ -40,8 +52,7 @@ Cada caso tiene la pestaña "Fotos" para las páginas de los libros del
 juzgado. Escriba el libro, toque "Tomar foto" y repita por cada página.
 Al tocar una foto puede acercarla, girarla y anotar el folio.
 "Crear PDF" junta las que marque.
-Las fotos quedan solo en ese teléfono y sin cifrar. Si se borra la app o
-se daña el teléfono, se pierden. Confirme con el juzgado si permite
+Las fotos tienen copia en la nube. Confirme con el juzgado si permite
 fotografiar los libros.
 
 SEGUIMIENTOS
@@ -51,7 +62,7 @@ Calendar" si quiere que el teléfono le avise.
 
 MATERIAS
 En Casos toque "Crear o editar materias". Las materias que cree quedan
-guardadas en ese teléfono; no pasan solas a otros teléfonos.
+en su cuenta y salen en todos sus teléfonos.
 
 GLOSARIO
 Los términos están en terminos.js. Cada línea lleva:
@@ -59,7 +70,7 @@ término ~ otras formas de decirlo | definición
 
 SI CAMBIA ALGÚN ARCHIVO
 Suba también service-worker.js con un número de versión nuevo en la
-primera línea (abogados-v1.0). Si no, el teléfono seguirá con la anterior.
+primera línea (abogados-v1.1). Si no, el teléfono seguirá con la anterior.
 
 COMPONENTES DE TERCEROS
 Motor de voz: vosk-browser 0.0.8 (licencia Apache 2.0).
