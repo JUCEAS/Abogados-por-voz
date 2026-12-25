@@ -530,6 +530,31 @@ Silencio administrativo positivo ~ afirmativa ficta|Falta de respuesta que se en
 Suspensión del acto impugnado|Pausa de los efectos mientras se decide.
 Tribunal Superior de Cuentas|Institución que fiscaliza los fondos públicos.
 Vía gubernativa|Trámite previo ante la propia Administración.
+Acto impugnado|Acto de la Administración que se pide anular.
+Administración demandada|Institución pública contra la que se dirige la demanda.
+Caución|Garantía que puede exigirse para suspender un acto.
+Coadyuvante|Quien interviene en apoyo de una de las partes.
+Denegación presunta|Petición que se tiene por negada ante la falta de respuesta.
+Expediente administrativo|Documentos con que la institución tramitó el asunto.
+Juzgado de Letras de lo Contencioso Administrativo|Juzgado que conoce en primera instancia demandas contra actos de la Administración.
+Materia de personal|Demandas de servidores públicos por cese u otros actos de su cargo.
+Plena jurisdicción ~ situación jurídica individualizada|Pretensión de que se reconozca un derecho y se restablezca, además de anular el acto.
+Pretensión de nulidad|Petición de que se declare el acto contrario a derecho y se anule.
+`,'Fuero Militar':`
+Auditoría General de las Fuerzas Armadas ~ Auditor General de las Fuerzas Armadas|Órgano que asesora en materia legal a las Fuerzas Armadas.
+Baja militar|Salida del servicio activo.
+Baja deshonrosa|Separación del servicio por una falta grave.
+Consejo de Guerra|Tribunal militar previsto para tiempo de guerra.
+Corte de Apelaciones Militar|Tribunal militar que revisa lo resuelto en primera instancia.
+Delito militar|Conducta que castiga la ley militar.
+Falta militar|Infracción de orden militar menos grave que el delito.
+Fuero común|Jurisdicción ordinaria; conoce si hay un civil o un militar de baja implicado.
+Fuero de guerra ~ fuero militar|Jurisdicción especial para delitos y faltas de orden militar.
+Juez de Instrucción Militar|Juez que realiza las primeras diligencias del caso militar.
+Juez de Primera Instancia Militar|Juez que conoce el caso militar en primera instancia.
+Jurisdicción militar|Potestad de los tribunales militares sobre miembros en servicio activo.
+Región Militar|División territorial a cargo de un jefe militar.
+Servicio activo|Situación del militar que está prestando servicio.
 `,Notarial:`
 Acta notarial|Documento en que el notario hace constar hechos.
 Antecedente de dominio|Historial de propiedad de un inmueble.

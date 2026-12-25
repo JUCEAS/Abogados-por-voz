@@ -1,4 +1,4 @@
-CASOS LEGALES - PROTOTIPO CON VOZ (versión 0.4)
+CASOS LEGALES - PROTOTIPO CON VOZ (versión 0.5)
 
 CÓMO PUBLICARLA EN GITHUB PAGES
 1. El repositorio debe ser público (Settings > General > Change visibility),
@@ -24,13 +24,17 @@ ANTES DE USARLA
 - La voz puede oír mal una palabra. Lea siempre antes de guardar.
 - Los plazos los debe confirmar un abogado.
 
+MATERIAS
+En Casos toque "Crear o editar materias". Las materias que cree quedan
+guardadas en ese teléfono; no pasan solas a otros teléfonos.
+
 GLOSARIO
 Los términos están en terminos.js. Cada línea lleva:
 término ~ otras formas de decirlo | definición
 
 SI CAMBIA ALGÚN ARCHIVO
 Suba también service-worker.js con un número de versión nuevo en la
-primera línea (abogados-v0.5). Si no, el teléfono seguirá con la anterior.
+primera línea (abogados-v0.6). Si no, el teléfono seguirá con la anterior.
 
 COMPONENTES DE TERCEROS
 Motor de voz: vosk-browser 0.0.8 (licencia Apache 2.0).
