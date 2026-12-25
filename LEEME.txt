@@ -1,0 +1,31 @@
+CASOS LEGALES - PROTOTIPO CON VOZ (versión 0.2)
+
+CÓMO PUBLICARLA EN GITHUB PAGES
+1. El repositorio debe ser público (Settings > General > Change visibility),
+   salvo que tenga un plan de pago de GitHub.
+2. Vaya a Settings > Pages. En Branch elija "main" y presione "Save".
+3. En unos minutos abra: https://juceas.github.io/Abogados-por-voz/
+
+CÓMO ACTIVAR LA VOZ EN EL TELÉFONO
+1. Abra la dirección en Chrome y elija "Instalar aplicación".
+2. Abra la app y toque el botón ?
+3. Toque "Descargar paquete de voz" (34 MB, mejor con wifi).
+4. Cierre la ventana, toque el micrófono y dé permiso.
+5. Desde ese momento la voz funciona sin Internet.
+
+El micrófono solo funciona en una dirección https (GitHub Pages lo es).
+No funciona si abre index.html directamente desde la carpeta.
+
+ANTES DE USARLA
+- Es un prototipo: no escriba casos reales. Los datos quedan sin cifrar.
+- La voz puede oír mal una palabra. Lea siempre antes de guardar.
+- Los plazos los debe confirmar un abogado.
+
+SI CAMBIA ALGÚN ARCHIVO
+Suba también service-worker.js con un número de versión nuevo en la
+primera línea (abogados-v0.3). Si no, el teléfono seguirá con la anterior.
+
+COMPONENTES DE TERCEROS
+Motor de voz: vosk-browser 0.0.8 (licencia Apache 2.0).
+Paquete de voz: vosk-model-small-es-0.3, del proyecto Vosk.
+Letra: Libre Franklin (licencia en la carpeta fuentes).

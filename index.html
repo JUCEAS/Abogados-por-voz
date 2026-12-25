@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototipo app para abogados</title>
+<meta name="claude:search" content="Prototipo interactivo en español de una app móvil para que abogados lleven sus casos legales. Permite buscar y crear casos, ver la ficha con bitácora y pruebas, calcular plazos en días hábiles, revisar la agenda y controlar honorarios y gastos. Se maneja tocando, escribiendo órdenes o con la voz. Color vino con marcador amarillo y barra de navegación inferior. Gestor de expedientes o agenda jurídica con datos inventados.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="iconos/192.png"><meta name="theme-color" content="#7a1233">
+<style>
+@font-face{font-family:"Libre Franklin";font-weight:400;font-display:swap;src:url(fuentes/400.woff2)}@font-face{font-family:"Libre Franklin";font-weight:600;font-display:swap;src:url(fuentes/600.woff2)}@font-face{font-family:"Libre Franklin";font-weight:800;font-display:swap;src:url(fuentes/800.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0a11);--ink:light-dark(#26060f,#fbeaf0);--soft:light-dark(#fbe8ee,#35131f);--mut:light-dark(#74505b,#cfa5b2);--vino:light-dark(#7a1233,#7a1233);--lnk:light-dark(#7a1233,#ff9db8);--line:light-dark(#ecd0d9,#522433);--mark:#ffe14d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:1.05;font-weight:800}h2{font-size:21px;line-height:1.2;font-weight:800}h3{font-size:16px;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:8px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px;box-shadow:0 0 0 2px #26060f}
+small,.m{font-size:14px;color:var(--mut)}
+.b{background:var(--vino);color:#fff;font-weight:600;padding:10px 18px}.g{background:var(--soft);color:var(--lnk);font-weight:600;padding:10px 16px}
+.k{background:var(--mark);color:#26060f;padding:2px 7px;font-weight:600;font-size:14px;border-radius:3px;white-space:nowrap}
+.r{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+header{background:var(--vino);color:#fff;padding:18px max(16px,calc(50vw - 360px)) 20px}
+header small{color:#ffd3df}header h1{margin-top:2px;overflow-wrap:anywhere}
+header button{color:#fff;font-weight:600;padding:0 12px 0 0}
+main{overflow-y:auto;padding:20px max(16px,calc(50vw - 360px)) 40px}
+main:focus{outline:0}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg);padding:4px max(4px,calc(50vw - 360px)) 6px}
+nav button{font-size:14px;font-weight:600;color:var(--mut);display:grid;justify-items:center;gap:2px;padding:6px 0}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+nav [aria-current=page]{color:var(--lnk)}nav [aria-current=page] svg{fill:var(--soft)}
+section{margin-bottom:30px}section>h2{margin-bottom:8px}
+.big{background:var(--soft);padding:20px;border-radius:10px;display:grid;gap:10px}
+.big b{font-size:44px;line-height:1;font-weight:800;color:var(--lnk)}
+ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line);padding:12px 0}
+li>button.go{display:block;width:100%;text-align:left;padding:0}
+.ev{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 8px;align-items:center}
+.ev input{width:24px;height:24px;margin:10px;accent-color:#7a1233}.ev button.go{text-align:left;padding:0}.ok h3{text-decoration:line-through;color:var(--mut)}
+.scroll{overflow-x:auto;display:flex;gap:8px;padding:4px 4px 10px;margin:0 -4px}.scroll button{flex:none;background:var(--soft);padding:0 16px;font-weight:600;font-size:15px}.scroll [aria-pressed=true]{background:var(--vino);color:#fff}
+dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);margin:0}dt,dd{margin:0;padding:10px 8px 10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}dt{color:var(--mut);font-size:14px}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}label input:not([type=checkbox]),select,textarea,#q{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);font-size:16px;font-weight:400}
+textarea{min-height:80px}label.c{display:flex;gap:10px;align-items:center;min-height:44px}label.c input{width:24px;height:24px;flex:none;accent-color:#7a1233}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;margin:8px 0 16px}.cal span{font-size:13px;color:var(--mut)}.cal button{padding:0}.cal .in{background:var(--soft)}.cal .has{background:var(--mark);color:#26060f;font-weight:800}.cal .hoy{box-shadow:inset 0 0 0 2px var(--lnk)}.cal .fer{color:var(--mut);text-decoration:line-through}.cal [aria-pressed=true]{background:var(--vino);color:#fff}
+.bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:light-dark(#7a1233,#ff9db8)}
+dialog{width:min(560px,100%);max-width:100%;max-height:92%;margin:auto auto 0;border:0;border-radius:14px 14px 0 0;padding:20px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#26060fb3}
+@media(min-width:620px){dialog{margin:auto;border-radius:14px}}
+form{display:grid;gap:14px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#res{background:var(--soft);border-radius:8px;padding:12px}#conf:not(:empty){background:var(--mark);color:#26060f;padding:10px 12px;border-radius:8px}
+#toast{position:fixed;left:50%;translate:-50% 0;bottom:176px;background:#26060f;color:#fff;border-radius:8px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 32px);box-shadow:0 0 0 1px #ffffff40}#toast[hidden]{display:none}
+#voz{border-top:1px solid var(--line);background:var(--bg);padding:8px max(12px,calc(50vw - 360px))}dialog #voz{position:sticky;bottom:-20px;margin:18px -20px -20px;padding:8px 20px 14px;z-index:1}
+#vr{font-size:15px;font-weight:600;padding:0 2px 6px;max-height:7.4em;overflow-y:auto}#vr:empty{display:none}.vz{display:flex;gap:8px;align-items:center}#va{padding:0;width:46px;flex:none;font-size:19px}#vt{flex:1;min-height:46px;padding:9px 12px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);font-size:16px}
+#vm{width:54px;height:54px;flex:none;border-radius:50%;background:var(--vino);color:#fff;display:grid;place-items:center}#vm svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#vm[aria-pressed=true]{background:var(--mark);color:#26060f;animation:oye 1.4s infinite}@keyframes oye{50%{box-shadow:0 0 0 9px #ffe14d66}}button:disabled{opacity:.55}[hidden]{display:none!important}#toast button{color:var(--mark);font-weight:600;padding:0 12px}
+</style>
+<div id="app"><header id="top"></header><main id="m" tabindex="-1"></main><nav id="nav" aria-label="Principal"></nav></div>
+<dialog id="d" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const L=n=>'L '+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const D=s=>new Date(s+'T12:00:00'),add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},hoy=()=>iso(new Date());
+const F=(s,o={weekday:'short',day:'numeric',month:'short'})=>s?D(s).toLocaleDateString('es-HN',o):'Sin fecha';
+const dif=s=>Math.round((D(s)-D(hoy()))/864e5);
+const cuando=s=>{const n=dif(s);return n<0?(n==-1?'Venció ayer':`Venció hace ${-n} días`):n==0?'Hoy':n==1?'Mañana':`En ${n} días`};
+// Campos propios de cada materia
+const MAT={
+Civil:['Tipo de proceso','Título o contrato','Monto reclamado','Fecha de incumplimiento','Medidas cautelares'],
+Penal:['Delito','Fecha del hecho','Fecha y hora de detención','Fiscal','Medida cautelar','Vencimiento de la medida','Víctima'],
+Familia:['Tipo de asunto','Hijos y edades','Pensión fijada','Días de pago','Régimen de visitas'],
+Laboral:['Puesto','Fecha de ingreso','Fecha de salida','Salario mensual','Motivo de la salida','Reclamo administrativo previo'],
+Administrativo:['Institución','Número de resolución','Fecha de notificación','Recursos presentados'],
+Notarial:['Tipo de acto','Comparecientes','Número de escritura','Matrícula del inmueble','Estado en el Registro'],
+Constitucional:['Tipo de garantía','Autoridad recurrida','Acto reclamado','Derecho violado']};
+const PAP=['Demandante','Demandado','Imputado','Víctima','Solicitante'],ETA=['Preparación','Demanda presentada','Contestación','Audiencia','Sentencia','Recurso','Ejecución','Cerrado'];
+let S;
+const habil=s=>{const w=D(s).getDay();return w&&w<6&&!S.fer.includes(s.slice(5))};
+const suma=(s,n,h)=>{if(!h)return add(s,n);let i=0;while(i<n){s=add(s,1);if(habil(s))i++}return s};
+const seed=()=>{
+ S={v:1,n:100,fer:['01-01','04-14','05-01','09-15','10-03','10-12','10-21','12-25'],casos:[]};const h=hoy(),b=n=>suma(h,n,1);
+ S.casos=[
+ {id:1,nombre:'Despido de Marta Lagos',materia:'Laboral',papel:'Demandante',cliente:'Marta Lagos',tel:'5550-0101',contra:'Comercial El Roble',exp:'EJEMPLO-0001',juz:'Juzgado del Trabajo, Juticalpa',eta:'Audiencia',hechos:'Trabajó cuatro años como cajera. Reclama prestaciones por despido sin causa.',x:{'Puesto':'Cajera','Salario mensual':'L 14,500','Motivo de la salida':'Despido verbal'},
+  bit:[{f:add(h,-3),t:'Se confirmó la asistencia de la testigo.'},{f:add(h,-20),t:'Se recibió la contestación de la empresa.'}],ev:[{id:1,tipo:'Audiencia',t:'Conciliación y primera de trámite',f:b(1),h:'09:00'},{id:2,tipo:'Plazo',t:'Entregar lista de testigos corregida',f:b(3)}],pru:[{t:'Constancia de trabajo',ok:1},{t:'Recibos de pago de los últimos 6 meses',ok:1},{t:'Testigo: compañera de turno',ok:0}],pact:24000,contrato:1,ab:[{f:add(h,-40),m:8000,r:'0112'},{f:add(h,-10),m:4000,r:'0120'}],pago:add(h,-5),gas:[{f:add(h,-40),t:'Fondo entregado por la clienta',m:1500},{f:add(h,-22),t:'Copias y transporte',m:-640}]},
+ {id:2,nombre:'Cobro a Transportes Lima',materia:'Civil',papel:'Demandante',cliente:'Ferretería San José',tel:'5550-0102',contra:'Transportes Lima',exp:'EJEMPLO-0002',juz:'Juzgado de Letras Civil, Juticalpa',eta:'Contestación',hechos:'Facturas de materiales sin pagar.',x:{'Tipo de proceso':'Ordinario','Monto reclamado':'L 186,000'},
+  bit:[{f:add(h,-8),t:'Se emplazó a la parte demandada.'}],ev:[{id:3,tipo:'Plazo',t:'Corregir defectos señalados por el juez',f:b(2),a:'CPC 426'}],pru:[{t:'Facturas firmadas',ok:1},{t:'Estado de cuenta',ok:0}],pact:37000,contrato:1,ab:[{f:add(h,-30),m:18500,r:'0115'}],pago:add(h,12),gas:[{f:add(h,-30),t:'Fondo entregado por el cliente',m:3000},{f:add(h,-9),t:'Gestión de emplazamiento',m:-850}]},
+ {id:3,nombre:'Defensa de Carlos Mejía',materia:'Penal',papel:'Imputado',cliente:'Carlos Mejía',tel:'5550-0103',contra:'Ministerio Público',exp:'EJEMPLO-0003',juz:'Juzgado de Letras Penal, Juticalpa',eta:'Audiencia',hechos:'Audiencia inicial celebrada. Medidas distintas a la prisión.',x:{'Delito':'Daños','Medida cautelar':'Presentación periódica','Vencimiento de la medida':F(add(h,60),{dateStyle:'long'})},
+  bit:[{f:add(h,-6),t:'El juez dictó auto con medidas.'}],ev:[{id:4,tipo:'Audiencia',t:'Audiencia preliminar',f:b(7),h:'10:30'},{id:5,tipo:'Plazo',t:'Revisión de la medida cautelar',f:b(9),a:'CPP 186'}],pru:[{t:'Video de la tienda',ok:0}],pact:45000,contrato:0,ab:[{f:add(h,-15),m:15000,r:'0118'}],pago:add(h,-2),gas:[]},
+ {id:4,nombre:'Alimentos de los hermanos Paz',materia:'Familia',papel:'Demandante',cliente:'Rosa Paz',tel:'5550-0104',contra:'Julio Andino',exp:'',juz:'Juzgado de Familia, Juticalpa',eta:'Preparación',hechos:'Dos hijos. El padre no aporta desde hace ocho meses.',x:{'Tipo de asunto':'Alimentos'},bit:[{f:add(h,-1),t:'Primera entrevista con la clienta.'}],ev:[{id:6,tipo:'Plazo',t:'Presentar la demanda',f:b(5)}],pru:[{t:'Partidas de nacimiento',ok:1},{t:'Constancia de gastos escolares',ok:0}],pact:12000,contrato:0,ab:[],pago:add(h,8),gas:[]}]};
+let V={p:'hoy',id:0,tab:'Datos',q:'',f:'Todos',mes:hoy().slice(0,7),dia:''},prev=null,tt;
+const KEY='proto-abogados-v1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+seed();try{const o=JSON.parse(localStorage.getItem(KEY));if(o?.v==1)S=o}catch{}
+const C=id=>S.casos.find(c=>c.id==id),ab=c=>c.ab.reduce((a,x)=>a+x.m,0),gs=c=>c.gas.reduce((a,x)=>a+x.m,0);
+const evs=()=>S.casos.flatMap(c=>c.ev.map(e=>({...e,c}))).sort((a,b)=>(a.f+(a.h||'')).localeCompare(b.f+(b.h||'')));
+const atr=()=>S.casos.filter(c=>c.pact>ab(c)&&c.pago&&dif(c.pago)<0);
+const say=(t,u)=>{clearTimeout(tt);$('toast').innerHTML=`<span>${E(t)}</span>${u?'<button data-a="undo">Deshacer</button>':''}`;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,6000)};
+const cambia=(t,fn)=>{prev=JSON.stringify(S);fn();save();draw();say(t,1)};
+const evLi=(e,c)=>`<li class="ev ${e.ok?'ok':''}"><input type="checkbox" id="e${e.id}" data-a="ok" data-c="${c.id}" data-e="${e.id}" ${e.ok?'checked':''} aria-label="Marcar como cumplido: ${E(e.t)}"><button class="go" data-a="caso" data-id="${c.id}" data-tab="Plazos"><h3>${E(e.t)}</h3><span class="m">${E(c.nombre)}<br>${e.tipo}, ${F(e.f)}${e.h?' a las '+E(e.h):''}${e.a?' · '+E(e.a):''}</span></button>${e.ok?'<small>Cumplido</small>':`<span class="${dif(e.f)<=3?'k':'m'}">${cuando(e.f)}</span>`}</li>`;
+const vac=t=>`<p class="m">${t}</p>`;
+const P={
+hoy(){const p=evs().filter(e=>!e.ok),a=p.find(e=>e.tipo=='Audiencia'&&dif(e.f)>=0),v=p.filter(e=>e.tipo=='Plazo').slice(0,6);
+ return[`<small>${F(hoy(),{weekday:'long',day:'numeric',month:'long'})}</small><h1>Lo que toca hoy</h1>`,
+ `<section class="big">${a?`<div class="r sp"><h2>Próxima audiencia</h2><span class="k">${cuando(a.f)}</span></div><b>${E(a.h||'Sin hora')}</b><div><h3>${E(a.t)}</h3><p>${E(a.c.nombre)}</p><p class="m">${F(a.f)}, ${E(a.c.juz)}</p></div><div class="r"><button class="b" data-a="caso" data-id="${a.c.id}">Abrir caso</button>${wa(a.c,a)}</div>`:'<h2>No hay audiencias pendientes</h2>'}</section>
+ <section><h2>Plazos por vencer</h2><ul>${v.map(e=>evLi(e,e.c)).join('')||vac('Todo está al día.')}</ul></section>
+ <section><h2>Pagos atrasados</h2><ul>${atr().map(c=>`<li><button class="go" data-a="caso" data-id="${c.id}" data-tab="Dinero"><span class="r sp"><h3>${E(c.cliente)}</h3><b>${L(c.pact-ab(c))}</b></span><span class="m">Saldo pendiente. Debía abonar el ${F(c.pago)}</span></button></li>`).join('')||vac('Nadie está atrasado.')}</ul></section>
+ <p class="m">Prototipo con personas y casos inventados. No escriba casos reales: lo que agregue queda sin cifrar en este teléfono. Versión 0.2</p><button class="g" data-a="reset" style="margin-top:10px">Volver a los datos de ejemplo</button>`]},
+casos(){return[`<div class="r sp"><h1>Casos</h1><button data-a="nuevo" style="background:#fff;color:#7a1233;padding:0 16px">Nuevo caso</button></div>`,
+ `<input id="q" type="search" placeholder="Cliente, expediente o parte contraria" aria-label="Buscar casos" value="${E(V.q)}"><div class="scroll" style="margin-top:12px">${['Todos',...Object.keys(MAT)].map(m=>`<button data-a="fil" data-v="${m}" aria-pressed="${V.f==m}">${m}</button>`).join('')}</div><ul id="lis">${lista()}</ul>`]},
+caso(){const c=C(V.id),T=['Datos','Bitácora','Plazos','Pruebas','Dinero'];let h='';
+ const row=(k,v)=>`<dt>${k}</dt><dd>${E(v)||'<span class="m">Falta</span>'}</dd>`;
+ if(V.tab=='Datos')h=`<section><p style="margin-bottom:14px">${E(c.hechos)}</p><dl>${row('Etapa',c.eta)+row('Cliente',c.cliente)+row('Papel',c.papel)+row('Teléfono',c.tel)+row('Parte contraria',c.contra)+row('Expediente',c.exp)+row('Juzgado',c.juz)}</dl></section><section><h2>Datos de materia ${c.materia.toLowerCase()}</h2><dl>${MAT[c.materia].map(k=>row(k,c.x[k])).join('')}</dl></section><div class="r"><button class="b" data-a="editar">Editar datos</button><button class="g" data-a="borrar">Eliminar caso</button></div>`;
+ if(V.tab=='Bitácora')h=`<button class="b" data-a="f-bit">Anotar actuación</button><ul style="margin-top:16px">${[...c.bit].sort((a,b)=>b.f.localeCompare(a.f)).map(b=>`<li><small>${F(b.f,{dateStyle:'long'})}</small><p>${E(b.t)}</p></li>`).join('')||vac('Todavía no hay anotaciones.')}</ul>`;
+ if(V.tab=='Plazos')h=`<div class="r"><button class="b" data-a="f-pla">Calcular plazo</button><button class="g" data-a="f-aud">Agregar audiencia</button></div><ul style="margin-top:16px">${[...c.ev].sort((a,b)=>a.f.localeCompare(b.f)).map(e=>evLi(e,c)).join('')||vac('No hay plazos ni audiencias.')}</ul>`;
+ if(V.tab=='Pruebas')h=`<button class="b" data-a="f-pru">Agregar prueba</button><ul style="margin-top:16px">${c.pru.map((p,i)=>`<li><label class="c"><input type="checkbox" id="p${i}" data-a="pru" data-i="${i}" ${p.ok?'checked':''}><span>${E(p.t)}<br><small>${p.ok?'Ya la tengo':'Falta conseguirla'}</small></span></label></li>`).join('')||vac('No hay pruebas anotadas.')}</ul>`;
+ if(V.tab=='Dinero')h=`<section>${dinero(c)}<div class="r" style="margin-top:12px"><button class="b" data-a="f-abo">Registrar abono</button></div><ul style="margin-top:14px">${c.ab.map(a=>`<li class="r sp"><span>${F(a.f)}<br><small>Recibo n.º ${E(a.r)||'pendiente'}</small></span><b>${L(a.m)}</b></li>`).join('')}</ul></section><section><h2>Fondo para gastos</h2><p class="m">Este dinero es del cliente. No cuenta como honorarios.</p><p style="margin:8px 0">Disponible: <b>${L(gs(c))}</b></p><button class="g" data-a="f-gas">Anotar movimiento</button><ul style="margin-top:14px">${c.gas.map(g=>`<li class="r sp"><span>${E(g.t)}<br><small>${F(g.f)}</small></span><b>${g.m<0?'− '+L(-g.m):'+ '+L(g.m)}</b></li>`).join('')}</ul></section>`;
+ return[`<button data-a="ir" data-p="casos">‹ Casos</button><h1>${E(c.nombre)}</h1><small>${c.materia}, ${E(c.eta.toLowerCase())}</small>`,`<div class="scroll">${T.map(t=>`<button data-a="tab" data-v="${t}" aria-pressed="${V.tab==t}">${t}</button>`).join('')}</div><div style="margin-top:10px">${h}</div>`]},
+agenda(){const [y,m]=V.mes.split('-').map(Number),n=new Date(y,m,0).getDate(),o=(new Date(y,m-1,1).getDay()+6)%7,all=evs(),l=all.filter(e=>V.dia?e.f==V.dia:e.f.startsWith(V.mes));
+ let g='';for(let i=0;i<o;i++)g+='<i></i>';for(let i=1;i<=n;i++){const s=V.mes+'-'+String(i).padStart(2,'0'),k=all.filter(e=>e.f==s).length;g+=`<button data-a="dia" data-v="${s}" aria-pressed="${V.dia==s}" aria-label="${F(s,{dateStyle:'long'})}${k?', '+k+' pendientes':''}" class="${k?'has':habil(s)?'in':'fer'} ${s==hoy()?'hoy':''}">${i}</button>`}
+ return['<h1>Agenda</h1>',`<div class="r sp"><button class="g" data-a="mes" data-n="-1" aria-label="Mes anterior">‹</button><h2>${F(V.mes+'-01',{month:'long',year:'numeric'})}</h2><button class="g" data-a="mes" data-n="1" aria-label="Mes siguiente">›</button></div><div class="cal">${['lun','mar','mié','jue','vie','sáb','dom'].map(d=>`<span>${d}</span>`).join('')+g}</div>
+ <section><h2>${V.dia?F(V.dia,{weekday:'long',day:'numeric',month:'long'}):'Todo el mes'}</h2><ul>${l.map(e=>evLi(e,e.c)).join('')||vac('No hay audiencias ni plazos.')}</ul></section>
+ <section><h2>Feriados</h2><p class="m">Los días hábiles se cuentan sin sábados, domingos ni estas fechas. Agregue Semana Santa y los asuetos judiciales de cada año.</p><div class="r" style="margin:10px 0">${[...S.fer].sort().map(f=>`<button class="g" data-a="qf" data-v="${f}" aria-label="Quitar feriado ${f}">${F('2024-'+f,{day:'numeric',month:'short'})} ×</button>`).join('')}</div><button class="b" data-a="f-fer">Agregar feriado</button></section>`]},
+dinero(){const t=S.casos.reduce((a,c)=>a+c.pact-ab(c),0);return[`<small>Por cobrar en ${S.casos.length} casos</small><h1>${L(t)}</h1>`,`<ul>${S.casos.map(c=>`<li><button class="go" data-a="caso" data-id="${c.id}" data-tab="Dinero"><h3>${E(c.cliente)}</h3>${dinero(c)}</button></li>`).join('')}</ul>`]}};
+function dinero(c){const a=ab(c),s=c.pact-a;return`<div class="bar"><i style="width:${c.pact?Math.min(100,a/c.pact*100):0}%"></i></div><div class="r sp"><span class="m">${L(a)} abonados de ${L(c.pact)}</span><b>${s>0?'Saldo '+L(s):'Pagado'}</b></div><div class="r">${c.contrato?'<small>Contrato firmado</small>':'<span class="k">Falta contrato firmado</span>'}${s>0&&c.pago?`<span class="${dif(c.pago)<0?'k':'m'}">Próximo abono: ${F(c.pago)}</span>`:''}</div>`}
+function wa(c,e){const t=`Buen día, ${c.cliente}. Le recuerdo su audiencia el ${F(e.f,{weekday:'long',day:'numeric',month:'long'})}${e.h?' a las '+e.h:''}, en ${c.juz}. Por favor llegue 30 minutos antes.`;return`<a class="g" style="border-radius:8px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">Recordar por WhatsApp</a>`}
+function lista(){const n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),l=S.casos.filter(c=>(V.f=='Todos'||c.materia==V.f)&&n([c.nombre,c.cliente,c.contra,c.exp].join(' ')).includes(n(V.q)));
+ return l.map(c=>{const e=c.ev.filter(e=>!e.ok).sort((a,b)=>a.f.localeCompare(b.f))[0];return`<li><button class="go" data-a="caso" data-id="${c.id}"><span class="r sp"><h3>${E(c.nombre)}</h3>${e?`<span class="${dif(e.f)<=3?'k':'m'}">${cuando(e.f)}</span>`:''}</span><span class="m">${c.materia}, ${E(c.eta.toLowerCase())}<br>${c.exp?'Exp. '+E(c.exp):'Sin número de expediente'}</span></button></li>`}).join('')||vac('No hay casos con esa búsqueda.')}
+const N=[['hoy','Hoy','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['casos','Casos','<path d="M3 6h7l2 3h9v10H3z"/>'],['agenda','Agenda','<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>'],['dinero','Honorarios','<path d="M3 6h18v12H3z"/><circle cx="12" cy="12" r="2.5"/>']];
+function draw(top){if(V.p=='caso'&&!C(V.id))V.p='casos';const [a,b]=P[V.p]();$('top').innerHTML=a;$('m').innerHTML=b;$('nav').innerHTML=N.map(([p,t,s])=>`<button data-a="ir" data-p="${p}" ${V.p==p||(V.p=='caso'&&p=='casos')?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${s}</svg>${t}</button>`).join('');if(top)$('m').scrollTop=0}
+// Formularios
+let onS;const inp=(id,t,o='')=>`<label for="${id}">${t}<input id="${id}" ${o}></label>`,sel=(id,t,a,v)=>`<label for="${id}">${t}<select id="${id}">${a.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')}</select></label>`,val=i=>$(i).value.trim();
+const abre=(t,h,ok,fn)=>{onS=fn;APP.alAbrir?.();$('d').innerHTML=`<form id="fo"><h2 id="dt">${t}</h2>${h}<div class="r"><button class="b" type="submit">${ok}</button><button class="g" type="button" data-a="cerrar">Cancelar</button></div></form>`;$('d').showModal();APP.abierto?.()};
+const num=(id,t)=>inp(id,t,'type="number" min="0.01" step="0.01" inputmode="decimal" required');
+function fCaso(c){const n=!c;c=c||{materia:'Civil',papel:'Demandante',eta:'Preparación',x:{},pact:0};const x={...c.x};
+ abre(n?'Nuevo caso':'Editar caso',inp('nom','Nombre corto del caso',`required value="${E(c.nombre)}"`)+`<div class="two">${sel('mat','Materia',Object.keys(MAT),c.materia)+sel('pap','Papel del cliente',PAP,c.papel)}</div>`+inp('cli','Cliente',`required value="${E(c.cliente)}"`)+'<div id="conf" role="alert"></div>'+inp('tel','Teléfono o WhatsApp',`type="tel" required value="${E(c.tel)}"`)+inp('con','Parte contraria',`value="${E(c.contra)}"`)+inp('exp','Número de expediente',`value="${E(c.exp)}"`)+inp('juz','Juzgado',`value="${E(c.juz)}"`)+sel('eta','Etapa',ETA,c.eta)+`<label for="hec">Resumen de hechos<textarea id="hec">${E(c.hechos)}</textarea></label><h3 id="mt"></h3><div id="cam" style="display:grid;gap:14px"></div>`+inp('pac','Honorarios pactados (L)',`type="number" min="0" step="0.01" value="${c.pact||''}"`)+inp('pag','Fecha del próximo abono',`type="date" value="${E(c.pago)}"`)+`<label class="c"><input type="checkbox" id="ctr" ${c.contrato?'checked':''}>Contrato de honorarios firmado</label>`,n?'Crear caso':'Guardar cambios',()=>{
+  const o={nombre:val('nom'),materia:val('mat'),papel:val('pap'),cliente:val('cli'),tel:val('tel'),contra:val('con'),exp:val('exp'),juz:val('juz'),eta:val('eta'),hechos:val('hec'),pact:+val('pac')||0,pago:val('pag'),contrato:$('ctr').checked?1:0,x:{...x}};
+  cambia(n?'Caso creado':'Cambios guardados',()=>{if(n){const id=++S.n;S.casos.unshift({id,...o,bit:[{f:hoy(),t:'Se abrió el caso.'}],ev:[],pru:[],ab:[],gas:[]});V={...V,p:'caso',id,tab:'Datos'}}else Object.assign(C(c.id),o)})});
+ const cam=()=>{const m=val('mat');$('mt').textContent='Datos de materia '+m.toLowerCase();$('cam').innerHTML=MAT[m].map((k,i)=>inp('x'+i,k,`data-k="${k}" value="${E(x[k])}"`)).join('')};cam();$('mat').onchange=cam;$('cam').oninput=e=>x[e.target.dataset.k]=e.target.value;
+ const nz=s=>(s||'').trim().toLowerCase(),rev=()=>{const h=S.casos.find(o=>o.id!=c.id&&((nz(val('cli'))&&nz(o.contra)==nz(val('cli')))||(nz(val('con'))&&nz(o.cliente)==nz(val('con')))));$('conf').textContent=h?`Posible conflicto de interés: revise el caso «${h.nombre}».`:''};$('cli').oninput=$('con').oninput=rev}
+const A={
+ir(e){V.p=e.p;V.dia='';draw(1)},tab(e){V.tab=e.v;draw()},fil(e){V.f=e.v;draw()},caso(e){V={...V,p:'caso',id:+e.id,tab:e.tab||'Datos'};draw(1)},
+mes(e){const [y,m]=V.mes.split('-').map(Number);V.mes=iso(new Date(y,m-1+ +e.n,1)).slice(0,7);V.dia='';draw()},dia(e){V.dia=V.dia==e.v?'':e.v;draw()},
+undo(){if(prev){S=JSON.parse(prev);prev=null;save();draw();say('Cambio deshecho')}},cerrar(){$('d').close()},
+reset(){cambia('Datos de ejemplo restaurados',seed)},nuevo(){fCaso()},editar(){fCaso(C(V.id))},
+borrar(){cambia('Caso eliminado',()=>{S.casos=S.casos.filter(c=>c.id!=V.id);V.p='casos'})},
+qf(e){cambia('Feriado quitado',()=>S.fer=S.fer.filter(f=>f!=e.v))},
+'f-fer'(){abre('Agregar feriado',inp('fe','Fecha',`type="date" required value="${hoy()}"`),'Agregar',()=>{const f=val('fe').slice(5);cambia('Feriado agregado',()=>{if(!S.fer.includes(f))S.fer.push(f)})})},
+'f-bit'(){abre('Anotar actuación',inp('fe','Fecha',`type="date" required value="${hoy()}"`)+'<label for="tx">Qué pasó<textarea id="tx" required></textarea></label>','Guardar',()=>{const b={f:val('fe'),t:val('tx')};cambia('Actuación anotada',()=>C(V.id).bit.push(b))})},
+'f-pru'(){abre('Agregar prueba',inp('tx','Documento, testigo o peritaje','required')+'<label class="c"><input type="checkbox" id="te">Ya la tengo</label>','Guardar',()=>{const b={t:val('tx'),ok:$('te').checked?1:0};cambia('Prueba agregada',()=>C(V.id).pru.push(b))})},
+'f-aud'(){abre('Agregar audiencia',inp('tx','Tipo de audiencia','required')+`<div class="two">${inp('fe','Fecha',`type="date" required value="${hoy()}"`)+inp('ho','Hora','type="time" required')}</div>`,'Guardar',()=>{const b={tipo:'Audiencia',t:val('tx'),f:val('fe'),h:val('ho')};cambia('Audiencia agregada',()=>C(V.id).ev.push({id:++S.n,...b}))})},
+'f-pla'(){abre('Calcular plazo',inp('tx','Qué hay que presentar','required')+inp('fe','Fecha de notificación',`type="date" required value="${hoy()}"`)+`<div class="two">${inp('di','Cantidad de días','type="number" min="1" max="999" step="1" value="10" required')+sel('ti','Tipo de días',['Hábiles','Calendario'])}</div>`+inp('ar','Artículo que lo fija','placeholder="Ejemplo: CPC 426"')+'<div id="res" aria-live="polite"></div>'+inp('fl','Fecha límite','type="date" required')+'<label class="c"><input type="checkbox" id="cf" required>Revisé la ley y confirmo esta fecha</label>','Guardar plazo',()=>{const b={tipo:'Plazo',t:val('tx'),f:val('fl'),a:val('ar'),n:val('fe')};cambia('Plazo guardado',()=>C(V.id).ev.push({id:++S.n,...b}))});
+ const r=()=>{const n=Math.min(999,Math.floor(+val('di')));$('cf').checked=false;if(!val('fe')||!(n>0)){$('res').textContent='Escriba la fecha y los días.';$('fl').value='';return}const f=suma(val('fe'),n,val('ti')=='Hábiles');$('fl').value=f;$('res').innerHTML=`Fecha propuesta: <b>${F(f,{dateStyle:'full'})}</b><br><small>Se cuenta desde el día siguiente a la notificación.</small>`};for(const i of['fe','di','ti'])$(i).oninput=r;$('fl').oninput=()=>$('cf').checked=false;r()},
+'f-abo'(){abre('Registrar abono',num('mo','Monto (L)')+inp('fe','Fecha',`type="date" required value="${hoy()}"`)+inp('re','Número del recibo entregado')+inp('pr','Fecha del próximo abono','type="date"')+'<p class="m">La app guarda el número; el recibo se entrega aparte.</p>','Guardar',()=>{const b={m:+val('mo'),f:val('fe'),r:val('re')},p=val('pr');cambia('Abono registrado',()=>{const c=C(V.id);c.ab.push(b);c.pago=p})})},
+'f-gas'(){abre('Anotar movimiento',sel('ti','Tipo',['Gasto pagado','Fondo recibido del cliente'])+inp('tx','Descripción','required')+num('mo','Monto (L)')+inp('fe','Fecha',`type="date" required value="${hoy()}"`),'Guardar',()=>{const b={f:val('fe'),t:val('tx'),m:+val('mo')*(val('ti')=='Gasto pagado'?-1:1)};cambia('Movimiento anotado',()=>C(V.id).gas.push(b))})}};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)A[b.dataset.a](b.dataset)});
+document.addEventListener('change',e=>{const d=e.target.dataset,k=e.target.checked?1:0;if(d.a=='ok')cambia(k?'Marcado como cumplido':'Marcado como pendiente',()=>C(d.c).ev.find(x=>x.id==d.e).ok=k);if(d.a=='pru')cambia('Prueba actualizada',()=>C(V.id).pru[d.i].ok=k)});
+document.addEventListener('input',e=>{if(e.target.id=='q'){V.q=e.target.value;$('lis').innerHTML=lista()}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!='fo')return;const f=onS;f();$('d').close()});
+window.APP={get S(){return S},get V(){return V},A,C,D:$('d'),hoy,add,dif,F,L,ab,evs};
+const ini=d=>{if(d?.V)V=d.V;draw()};window.claude?.hot?.snapshot?.(()=>({V}));
+window.claude?.hot?.ready?window.claude.hot.ready(ini):ini(window.claude?.hot?.data);
+}</script><script src="voz.js"></script></body></html>
