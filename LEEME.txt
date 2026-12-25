@@ -1,4 +1,4 @@
-CASOS LEGALES - PROTOTIPO CON VOZ (versión 0.2)
+CASOS LEGALES - PROTOTIPO CON VOZ (versión 0.3)
 
 CÓMO PUBLICARLA EN GITHUB PAGES
 1. El repositorio debe ser público (Settings > General > Change visibility),
@@ -23,7 +23,7 @@ ANTES DE USARLA
 
 SI CAMBIA ALGÚN ARCHIVO
 Suba también service-worker.js con un número de versión nuevo en la
-primera línea (abogados-v0.3). Si no, el teléfono seguirá con la anterior.
+primera línea (abogados-v0.4). Si no, el teléfono seguirá con la anterior.
 
 COMPONENTES DE TERCEROS
 Motor de voz: vosk-browser 0.0.8 (licencia Apache 2.0).
