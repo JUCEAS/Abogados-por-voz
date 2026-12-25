@@ -1,4 +1,4 @@
-CASOS LEGALES - PROTOTIPO CON VOZ (versión 0.8)
+CASOS LEGALES - PROTOTIPO CON VOZ (versión 0.9)
 
 CÓMO PUBLICARLA EN GITHUB PAGES
 1. El repositorio debe ser público (Settings > General > Change visibility),
@@ -35,6 +35,15 @@ Pide solo nombre, teléfono, número de expediente, juzgado e inicio del
 proceso. Los cinco son obligatorios. Si el juzgado aún no da número,
 escriba "Pendiente". Lo demás se agrega con "Editar datos".
 
+FOTOS
+Cada caso tiene la pestaña "Fotos" para las páginas de los libros del
+juzgado. Escriba el libro, toque "Tomar foto" y repita por cada página.
+Al tocar una foto puede acercarla, girarla y anotar el folio.
+"Crear PDF" junta las que marque.
+Las fotos quedan solo en ese teléfono y sin cifrar. Si se borra la app o
+se daña el teléfono, se pierden. Confirme con el juzgado si permite
+fotografiar los libros.
+
 SEGUIMIENTOS
 Cada caso guarda sus fechas de seguimiento. Salen en Hoy y en Agenda.
 La app no suena sola: abra la fecha y toque "Poner aviso en Google
@@ -50,7 +59,7 @@ término ~ otras formas de decirlo | definición
 
 SI CAMBIA ALGÚN ARCHIVO
 Suba también service-worker.js con un número de versión nuevo en la
-primera línea (abogados-v0.9). Si no, el teléfono seguirá con la anterior.
+primera línea (abogados-v1.0). Si no, el teléfono seguirá con la anterior.
 
 COMPONENTES DE TERCEROS
 Motor de voz: vosk-browser 0.0.8 (licencia Apache 2.0).

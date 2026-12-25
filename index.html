@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prototipo app para abogados</title>
-<meta name="claude:search" content="Prototipo interactivo en español de una app móvil para que abogados lleven sus casos legales. Permite buscar y crear casos con sus fechas de seguimiento, definir materias y datos propios, ver la ficha con bitácora y pruebas, calcular plazos en días hábiles, revisar la agenda, calcular honorarios según el arancel, controlar ingresos por mes y año, y consultar un glosario legal con cientos de términos. Se maneja tocando, escribiendo órdenes o con la voz. Color vino con marcador amarillo y barra de navegación inferior. Gestor de expedientes o agenda jurídica con datos inventados.">
+<meta name="claude:search" content="Prototipo interactivo en español de una app móvil para que abogados lleven sus casos legales. Permite buscar y crear casos con sus fechas de seguimiento, definir materias y datos propios, guardar fotos de los libros del juzgado en cada caso y juntarlas en PDF, ver la ficha con bitácora y pruebas, calcular plazos en días hábiles, revisar la agenda, calcular honorarios según el arancel, controlar ingresos por mes y año, y consultar un glosario legal con cientos de términos. Se maneja tocando, escribiendo órdenes o con la voz. Color vino con marcador amarillo y barra de navegación inferior. Gestor de expedientes o agenda jurídica con datos inventados.">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="iconos/192.png"><meta name="theme-color" content="#7a1233">
 <style>
 @font-face{font-family:"Libre Franklin";font-weight:400;font-display:swap;src:url(fuentes/400.woff2)}@font-face{font-family:"Libre Franklin";font-weight:600;font-display:swap;src:url(fuentes/600.woff2)}@font-face{font-family:"Libre Franklin";font-weight:800;font-display:swap;src:url(fuentes/800.woff2)}
@@ -48,6 +48,8 @@ dialog{width:min(560px,100%);max-width:100%;max-height:92%;margin:auto auto 0;bo
 @media(min-width:620px){dialog{margin:auto;border-radius:14px}}
 form{display:grid;gap:14px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #res{background:var(--soft);border-radius:8px;padding:12px}#conf:not(:empty){background:var(--mark);color:#26060f;padding:10px 12px;border-radius:8px}
+#fotos .fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin-bottom:14px}.fg button{display:grid;gap:4px;padding:0;font-size:14px;font-weight:600;text-align:left}.fg img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--soft);display:block}.fg span{overflow-wrap:anywhere}
+#fv{height:min(52vh,520px);overflow:auto;background:#26060f;border-radius:8px;display:grid;place-items:center}#fv img{max-width:100%;max-height:min(52vh,520px);display:block;cursor:zoom-in}#fv.z{display:block}#fv.z img{max-width:none;max-height:none;width:300%;cursor:zoom-out}
 #toast{position:fixed;left:50%;translate:-50% 0;bottom:176px;background:#26060f;color:#fff;border-radius:8px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 32px);box-shadow:0 0 0 1px #ffffff40}#toast[hidden]{display:none}
 #voz{border-top:1px solid var(--line);background:var(--bg);padding:8px max(12px,calc(50vw - 360px))}dialog #voz{position:sticky;bottom:-20px;margin:18px -20px -20px;padding:8px 20px 14px;z-index:1}
 #vr{font-size:15px;font-weight:600;padding:0 2px 6px;max-height:7.4em;overflow-y:auto}#vr:empty{display:none}.vz{display:flex;gap:8px;align-items:center}#va{padding:0;width:46px;flex:none;font-size:19px}#vt{flex:1;min-height:46px;padding:9px 12px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);font-size:16px}
@@ -114,6 +116,8 @@ const seed=()=>{
 let V={p:'hoy',id:0,tab:'Datos',q:'',f:'Todos',gq:'',gm:'Todos',gn:60,mes:hoy().slice(0,7),dia:'',at:'Ingresos',an:+hoy().slice(0,4),am:0,tm:'Civil'},prev=null,tt;
 const KEY='proto-abogados-v1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 seed();try{const o=JSON.parse(localStorage.getItem(KEY));if(o?.v==1){S=o;S.mat??={};S.tar??={gen:0,mias:{},prop:[]};S.ing??=[]}}catch{}
+// Clave propia de cada caso para sus fotos: el número del caso se puede repetir al restaurar los ejemplos
+const clave=()=>crypto.randomUUID?.()||Date.now()+'-'+Math.random();if(S.casos.some(c=>!c.fk)){const g=localStorage.getItem(KEY);S.casos.forEach(c=>c.fk??=g?clave():'ej'+c.id);if(g)save()}
 const C=id=>S.casos.find(c=>c.id==id),ab=c=>c.ab.reduce((a,x)=>a+x.m,0),gs=c=>c.gas.reduce((a,x)=>a+x.m,0);
 const evs=()=>S.casos.flatMap(c=>c.ev.map(e=>({...e,c}))).sort((a,b)=>(a.f+(a.h||'')).localeCompare(b.f+(b.h||'')));
 const atr=()=>S.casos.filter(c=>c.pact>ab(c)&&c.pago&&dif(c.pago)<0);
@@ -134,12 +138,13 @@ hoy(){const p=evs().filter(e=>!e.ok),a=p.find(e=>e.tipo=='Audiencia'&&dif(e.f)>=
  <section><h2>Plazos por vencer</h2><ul>${v.map(e=>evLi(e,e.c)).join('')||vac('Todo está al día.')}</ul></section>
  <section><h2>Seguimientos</h2><ul>${sg.map(e=>evLi(e,e.c)).join('')||vac('No hay seguimientos programados.')}</ul></section>${sin.length?`<section><h2>Casos sin próxima fecha</h2><ul>${sin.map(c=>`<li><button class="go" data-a="segDe" data-id="${c.id}"><h3>${E(c.nombre)}</h3><span class="m">Tocar para programar un seguimiento</span></button></li>`).join('')}</ul></section>`:''}
  <section><h2>Pagos atrasados</h2><ul>${atr().map(c=>`<li><button class="go" data-a="caso" data-id="${c.id}" data-tab="Dinero"><span class="r sp"><h3>${E(c.cliente)}</h3><b>${L(c.pact-ab(c))}</b></span><span class="m">Saldo pendiente. Debía abonar el ${F(c.pago)}</span></button></li>`).join('')||vac('Nadie está atrasado.')}</ul></section>
- <p class="m">Prototipo con personas y casos inventados. No escriba casos reales: lo que agregue queda sin cifrar en este teléfono. Versión 0.8</p><button class="g" data-a="reset" style="margin-top:10px">Volver a los datos de ejemplo</button>`]},
+ <p class="m">Prototipo con personas y casos inventados. No escriba casos reales: lo que agregue queda sin cifrar en este teléfono. Versión 0.9</p><button class="g" data-a="reset" style="margin-top:10px">Volver a los datos de ejemplo</button>`]},
 casos(){return[`<div class="r sp"><h1>Casos</h1><button data-a="nuevo" style="background:#fff;color:#7a1233;padding:0 16px">Nuevo caso</button></div>`,
  `<input id="q" type="search" placeholder="Cliente, expediente o parte contraria" aria-label="Buscar casos" value="${E(V.q)}"><div class="scroll" style="margin-top:12px">${['Todos',...Object.keys(mats())].map(m=>`<button data-a="fil" data-v="${E(m)}" aria-pressed="${V.f==m}">${E(m)}</button>`).join('')}</div><button class="g" data-a="materias" style="margin-bottom:12px">Crear o editar materias</button><ul id="lis">${lista()}</ul>`]},
-caso(){const c=C(V.id),T=['Datos','Bitácora','Plazos','Pruebas','Dinero'];let h='';
+caso(){const c=C(V.id),T=['Datos','Fotos','Bitácora','Plazos','Pruebas','Dinero'];let h='';
  const row=(k,v)=>`<dt>${E(k)}</dt><dd>${E(v)||'<span class="m">Falta</span>'}</dd>`;
  if(V.tab=='Datos')h=`<section>${c.hechos?`<p style="margin-bottom:14px">${E(c.hechos)}</p>`:''}<dl>${row('Nombre',c.cliente)+row('Teléfono',c.tel)+row('Expediente',c.exp)+row('Juzgado',c.juz)+row('Inicio del proceso',inicio(c)&&F(inicio(c),{dateStyle:'long'}))+`<dt>Próxima fecha</dt><dd>${proxima(c)?`${E(proxima(c).t)}, ${F(proxima(c).f)}`:'<span class="m">Falta</span>'} <button class="g" data-a="f-seg" style="display:block;margin-top:6px">Programar seguimiento</button></dd>`+row('Etapa',c.eta)+row('Papel',c.papel)+row('Parte contraria',c.contra)}</dl></section>${c.materia==SIN&&!Object.keys(c.x).length?'':`<section><h2>Datos de materia ${E(c.materia.toLowerCase())}</h2><dl>${[...campos(c.materia),...otros(c.materia,c.x)].map(k=>row(k,c.x[k])).join('')}</dl></section>`}<div class="r"><button class="b" data-a="editar">Editar datos</button><button class="g" data-a="borrar">Eliminar caso</button></div>`;
+ if(V.tab=='Fotos')h=window.FOTOS?.vista()||'';
  if(V.tab=='Bitácora')h=`<button class="b" data-a="f-bit">Anotar actuación</button><ul style="margin-top:16px">${[...c.bit].sort((a,b)=>b.f.localeCompare(a.f)).map(b=>`<li><small>${F(b.f,{dateStyle:'long'})}</small><p>${E(b.t)}</p></li>`).join('')||vac('Todavía no hay anotaciones.')}</ul>`;
  if(V.tab=='Plazos')h=`<div class="r"><button class="b" data-a="f-seg">Programar seguimiento</button><button class="g" data-a="f-pla">Calcular plazo</button><button class="g" data-a="f-aud">Agregar audiencia</button></div><ul style="margin-top:16px">${[...c.ev].sort((a,b)=>a.f.localeCompare(b.f)).map(e=>evLi(e,c,1)).join('')||vac('No hay fechas programadas.')}</ul>`;
  if(V.tab=='Pruebas')h=`<button class="b" data-a="f-pru">Agregar prueba</button><ul style="margin-top:16px">${c.pru.map((p,i)=>`<li><label class="c"><input type="checkbox" id="p${i}" data-a="pru" data-i="${i}" ${p.ok?'checked':''}><span>${E(p.t)}<br><small>${p.ok?'Ya la tengo':'Falta conseguirla'}</small></span></label></li>`).join('')||vac('No hay pruebas anotadas.')}</ul>`;
@@ -169,7 +174,7 @@ function wa(c,e){const t=`Buen día, ${c.cliente}. Le recuerdo su audiencia el $
 function lista(){const n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),l=S.casos.filter(c=>(V.f=='Todos'||c.materia==V.f)&&n([c.nombre,c.cliente,c.contra,c.exp,c.tel,c.juz].join(' ')).includes(n(V.q)));
  return l.map(c=>{const e=c.ev.filter(e=>!e.ok).sort((a,b)=>a.f.localeCompare(b.f))[0];return`<li><button class="go" data-a="caso" data-id="${c.id}"><span class="r sp"><h3>${E(c.nombre)}</h3>${e?`<span class="${dif(e.f)<=3?'k':'m'}">${cuando(e.f)}</span>`:''}</span><span class="m">${E(tipo(c))}<br>${c.exp?'Exp. '+E(c.exp):'Sin número de expediente'}${c.juz?'<br>'+E(c.juz):''}</span></button></li>`}).join('')||vac('No hay casos con esa búsqueda.')}
 const N=[['hoy','Hoy','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['casos','Casos','<path d="M3 6h7l2 3h9v10H3z"/>'],['agenda','Agenda','<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>'],['glo','Glosario','<path d="M4 5a3 3 0 0 1 3-2h13v16H7a3 3 0 0 0-3 2zM8 8h8M8 12h6"/>'],['dinero','Admin.','<path d="M3 6h18v12H3z"/><circle cx="12" cy="12" r="2.5"/>']];
-function draw(top){if(V.p=='caso'&&!C(V.id))V.p='casos';const [a,b]=P[V.p]();$('top').innerHTML=a;$('m').innerHTML=b;$('nav').innerHTML=N.map(([p,t,s])=>`<button data-a="ir" data-p="${p}" ${V.p==p||(V.p=='caso'&&p=='casos')?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${s}</svg>${t}</button>`).join('');if(top)$('m').scrollTop=0}
+function draw(top){if(V.p=='caso'&&!C(V.id))V.p='casos';const [a,b]=P[V.p]();$('top').innerHTML=a;$('m').innerHTML=b;$('nav').innerHTML=N.map(([p,t,s])=>`<button data-a="ir" data-p="${p}" ${V.p==p||(V.p=='caso'&&p=='casos')?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${s}</svg>${t}</button>`).join('');if(top)$('m').scrollTop=0;window.APP?.trasDibujar?.()}
 // Formularios
 let onS;const inp=(id,t,o='')=>`<label for="${id}">${t}<input id="${id}" ${o}></label>`,sel=(id,t,a,v)=>`<label for="${id}">${t}<select id="${id}">${a.map(x=>`<option ${x==v?'selected':''}>${E(x)}</option>`).join('')}</select></label>`,val=i=>$(i).value.trim();
 const abre=(t,h,ok,fn)=>{onS=fn;APP.alAbrir?.();$('d').innerHTML=`<form id="fo"><h2 id="dt">${t}</h2>${h}<div class="r"><button class="b" type="submit">${ok}</button><button class="g" type="button" data-a="cerrar">Cancelar</button></div></form>`;$('d').showModal();APP.abierto?.()};
@@ -182,7 +187,7 @@ const conflicto=(id,cli,con)=>{const nz=s=>(s||'').trim().toLowerCase(),h=S.caso
 function fNuevo(){const ob='required pattern=".*\\S.*"';
  abre('Nuevo caso',inp('cli','Nombre de la persona',ob+' autocomplete="off"')+'<div id="conf" role="alert"></div>'+inp('tel','Teléfono',ob+' type="tel"')+inp('exp','Número de expediente',ob)+inp('juz','Juzgado',ob+' list="dz"')+inp('ini','Inicio del proceso','type="date" required'),'Crear caso',()=>{
   const o={nombre:val('cli'),cliente:val('cli'),tel:val('tel'),exp:val('exp'),juz:val('juz'),ini:val('ini'),materia:SIN,papel:SIN,contra:'',eta:'Preparación',hechos:'',x:{},tra:'',cua:0,rec:0,pact:0,pago:'',contrato:0};
-  cambia('Caso creado',()=>{const id=++S.n;S.casos.unshift({id,...o,bit:[{f:hoy(),t:'Se abrió el caso.'}],ev:[],pru:[],ab:[],gas:[]});V={...V,p:'caso',id,tab:'Datos'}})});
+  cambia('Caso creado',()=>{const id=++S.n;S.casos.unshift({id,fk:clave(),...o,bit:[{f:hoy(),t:'Se abrió el caso.'}],ev:[],pru:[],ab:[],gas:[]});V={...V,p:'caso',id,tab:'Datos'}})});
  juzgados();$('cli').oninput=()=>conflicto(0,val('cli'))}
 function fCaso(c){const x={...c.x},sd=(l,v)=>l.includes(v)?l:[v,...l];
  const pr=(t)=>`<div class="two" data-sg style="align-items:end"><label for="sg${t}">${t?'Otra fecha':'Seguimiento'}<input id="sg${t}" type="date"></label><label for="sq${t}">Qué revisar<input id="sq${t}" maxlength="80" placeholder="Dar seguimiento"></label></div>`;
@@ -229,7 +234,7 @@ matQuita(e){$('d').close();cambia('Materia eliminada',()=>{delete S.mat[e.v];if(
 ir(e){V.p=e.p;V.dia='';draw(1)},tab(e){V.tab=e.v;draw()},fil(e){V.f=e.v;draw()},gm(e){V.gm=e.v;V.gn=60;draw(1)},gmas(){V.gn+=100;$('gl').innerHTML=glos()},caso(e){V={...V,p:'caso',id:+e.id,tab:e.tab||'Datos'};draw(1)},
 mes(e){const [y,m]=V.mes.split('-').map(Number);V.mes=iso(new Date(y,m-1+ +e.n,1)).slice(0,7);V.dia='';draw()},dia(e){V.dia=V.dia==e.v?'':e.v;draw()},
 undo(){if(prev){S=JSON.parse(prev);prev=null;save();draw();say('Cambio deshecho')}},cerrar(){$('d').close()},
-reset(){cambia('Datos de ejemplo restaurados',()=>{const m=S.mat,t=S.tar;seed();S.mat=m;S.tar=t})},nuevo(){fNuevo()},editar(){fCaso(C(V.id))},
+reset(){cambia('Datos de ejemplo restaurados',()=>{const m=S.mat,t=S.tar;seed();S.casos.forEach(c=>c.fk=clave());S.mat=m;S.tar=t})},nuevo(){fNuevo()},editar(){fCaso(C(V.id))},
 borrar(){cambia('Caso eliminado. Sus ingresos se conservan',()=>{const c=C(V.id);for(const a of c.ab)S.ing.push({id:++S.n,f:a.f,m:a.m,r:a.r,t:c.cliente,d:c.nombre+' (caso eliminado)',mat:c.materia});S.casos=S.casos.filter(c=>c.id!=V.id);V.p='casos'})},
 qf(e){cambia('Feriado quitado',()=>S.fer=S.fer.filter(f=>f!=e.v))},
 'f-fer'(){abre('Agregar feriado',inp('fe','Fecha',`type="date" required value="${hoy()}"`),'Agregar',()=>{const f=val('fe').slice(5);cambia('Feriado agregado',()=>{if(!S.fer.includes(f))S.fer.push(f)})})},
@@ -249,7 +254,7 @@ document.addEventListener('change',e=>{const d=e.target.dataset,k=e.target.check
 document.addEventListener('input',e=>{if(e.target.id=='gq'){V.gq=e.target.value;V.gn=60;$('gl').innerHTML=glos()}if(e.target.id=='q'){V.q=e.target.value;$('lis').innerHTML=lista()}});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!='fo')return;const f=onS;f();$('d').close()});
 $('dl').innerHTML=GLO.filter(g=>g.m=='Delitos').map(g=>`<option value="${E(g.t)}">`).join('');
-window.APP={GLO,mats,ARA,tarifas,cobro,regla,pide,ajuste,ingresos,sum,mesN,get S(){return S},get V(){return V},A,C,D:$('d'),hoy,add,dif,F,L,ab,evs};
+window.APP={GLO,mats,ARA,tarifas,cobro,regla,pide,ajuste,ingresos,sum,mesN,get S(){return S},get V(){return V},A,C,D:$('d'),hoy,add,dif,F,L,E,ab,evs,abre,say,save,draw};
 const ini=d=>{if(d?.V)V={...V,...d.V};draw()};window.claude?.hot?.snapshot?.(()=>({V}));
 window.claude?.hot?.ready?window.claude.hot.ready(ini):ini(window.claude?.hot?.data);
-}</script><script src="voz.js"></script></body></html>
+}</script><script src="fotos.js"></script><script src="voz.js"></script></body></html>
