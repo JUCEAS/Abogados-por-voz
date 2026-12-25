@@ -17,17 +17,18 @@ const quita=async id=>{const r=await fila(id);if(!r)return;if(!r.v){await saca(i
 const cuenta=async k=>(await crudas(k)).filter(r=>!r.borrada).length;
 
 // Con la nube
-const ruta=(c,a)=>`/storage/v1/object/fotos/${c}/${a}`,sinArch=async(c,a)=>{if(a)try{await Q.pideA(ruta(c,a),{metodo:'DELETE'})}catch(e){if(e.estado!=400&&e.estado!=404)throw e}};
+const ruta=(c,a)=>`/storage/v1/object/fotos/${c}/${a}`;
+// Las imágenes viejas no se borran desde aquí: el servidor las limpia a los 30 días, por si hay que recuperarlas
 async function recibe(filas){let toca=0;for(const d of filas){const id=d.clave.slice(5),r=await fila(id);if(r?.v==d.v)continue;toca=1;if(d.borrado){if(r)await saca(id);continue}
   if(r?.suc){await mete({...r,v:d.v});continue}
   const x=d.datos,f={libro:Q.st(x.libro,60),folio:Q.st(x.folio,20),nota:Q.st(x.nota,200),f:Q.fe(x.f)||A.hoy(),n:+x.n||0,w:+x.w||1,h:+x.h||1,arch:/^[\w-]+\.jpg$/.test(x.arch)?x.arch:''};
   await mete({...r,id,caso:d.caso,v:d.v,arch:f.arch,e:await Q.cif(JSON.stringify(f)),...(r?.arch==f.arch?{}:{baja:1})})}if(toca)pinta()}
 async function envia(){for(const r0 of(await crudas()).filter(r=>r.suc)){const r=await fila(r0.id);if(!r?.suc||!Q.subido(r.caso)&&!r.borrada)continue;const q='/rest/v1/docs?select=v&clave=eq.foto:'+r.id;
-  if(r.borrada){await sinArch(r.caso,r.arch);await sinArch(r.caso,r.vieja);await Q.pideA(q,{metodo:'PATCH',cab:Q.VUELVE,cuerpo:{datos:{},borrado:true}});await saca(r.id);continue}
-  if(r.sube){const g=await grande(r.id);if(!g){await saca(r.id);continue}await Q.pideA(ruta(r.caso,r.arch),{metodo:'POST',cuerpo:g,cab:{'Content-Type':'image/jpeg','x-upsert':'true'}})}
-  const datos=JSON.parse(await Q.texto(r.e));let z;if(!r.v){try{z=await Q.pideA('/rest/v1/docs?select=v',{metodo:'POST',cab:Q.VUELVE,cuerpo:{clave:'foto:'+r.id,tipo:'foto',caso:r.caso,dueno:Q.dueno(r.caso),datos}})}catch(e){if(e.estado!=409)throw e}}
-  z??=await Q.pideA(q+'&borrado=is.false',{metodo:'PATCH',cab:Q.VUELVE,cuerpo:{datos}});if(!z[0]){await saca(r.id);pinta();continue}
-  if(r.vieja)await sinArch(r.caso,r.vieja);const h=await fila(r.id);if(!h)continue;h.v=z[0].v;if(h.borrada||h.arch!=r.arch){await mete(h);continue}delete h.vieja;delete h.sube;if(Q.canon(JSON.parse(await Q.texto(h.e)))==Q.canon(datos))delete h.suc;await mete(h)}}
+  if(r.borrada){await Q.pideA(q,{metodo:'PATCH',cab:Q.VUELVE,cuerpo:{datos:{},borrado:true}});await saca(r.id);continue}
+  if(r.sube){const g=await grande(r.id);if(!g){await saca(r.id);continue}try{await Q.pideA(ruta(r.caso,r.arch),{metodo:'POST',cuerpo:g,cab:{'Content-Type':'image/jpeg'}})}catch(e){const ya=e.estado==409||e.codigo=='409'||/exist/i.test(e.message);if(!ya){if([400,403,413].includes(e.estado)){Q.tope();continue}throw e}}}
+  const datos=JSON.parse(await Q.texto(r.e));let z;try{if(!r.v){try{z=await Q.pideA('/rest/v1/docs?select=v',{metodo:'POST',cab:Q.VUELVE,cuerpo:{clave:'foto:'+r.id,tipo:'foto',caso:r.caso,dueno:Q.dueno(r.caso),datos}})}catch(e){if(e.estado!=409)throw e}}
+  z??=await Q.pideA(q+'&borrado=is.false',{metodo:'PATCH',cab:Q.VUELVE,cuerpo:{datos}})}catch(e){if(e.estado!=413)throw e;Q.tope();continue}if(!z[0]){await saca(r.id);pinta();continue}
+  const h=await fila(r.id);if(!h)continue;h.v=z[0].v;if(h.borrada||h.arch!=r.arch){await mete(h);continue}delete h.vieja;delete h.sube;if(Q.canon(JSON.parse(await Q.texto(h.e)))==Q.canon(datos))delete h.suc;await mete(h)}}
 async function trae(){let bien=true;for(const r0 of(await crudas()).filter(r=>r.baja)){if(!Q.abierta)return true;try{const b=new Blob([await Q.pideA(ruta(r0.caso,r0.arch),{crudo:1})],{type:'image/jpeg'}),im=await lee(b),m=await jpg(im,MINI,.7);im.close?.();const g=await Q.cif(await bytes(b)),mi=await Q.cif(await bytes(m.b)),r=await fila(r0.id);if(!r||r.arch!=r0.arch||r.borrada)continue;delete r.baja;r.m=mi;r.tam=b.size+m.b.size;await Q.usa(['fotos','grandes'],'readwrite',t=>{t.objectStore('grandes').put({id:r.id,g});t.objectStore('fotos').put(r)});pinta()}catch(e){if(e.codigo=='red'||e.estado==401)throw e;bien=false}}return bien}
 const faltan=async()=>(await crudas()).filter(r=>r.suc).length,olvida=async k=>{for(const r of await crudas(k))await saca(r.id)};
 // Al eliminar un caso, sus fotos se borran la próxima vez que se abra la app, para que «Deshacer» funcione
@@ -86,7 +87,7 @@ Object.assign(A.A,{
 ftCam(){if(Q.libre())$('ft-c').click()},ftGal(){if(Q.libre())$('ft-g').click()},
 async ftVer(d){await guardaVer();ver=null;await muestra(d.id)},ftZoom(){acerca()},
 async ftGira(){if(!Q.libre())return;const n=cambios()||ver,b=document.querySelector('[data-a=ftGira]');if(b.disabled)return;b.disabled=true;try{const g={...n,...await prepara(n.foto,1)};await pon(g,1);ver=null;await muestra(g.id);pinta()}catch{b.disabled=false;A.say('No se pudo girar la foto.')}},
-async ftQuita(){if(!Q.libre())return;const b=$('fv-q');if(!b.dataset.si){b.dataset.si=1;b.textContent='Sí, eliminar. No se puede deshacer';return}const id=ver.id;try{await quita(id);ver=null;A.D.close();A.say('Foto eliminada')}catch{A.say('No se pudo eliminar la foto.')}pinta()},
+async ftQuita(){if(!Q.libre())return;const b=$('fv-q');if(!b.dataset.si){b.dataset.si=1;b.textContent='Sí, eliminar esta foto';return}const id=ver.id;try{await quita(id);ver=null;A.D.close();A.say('Foto eliminada')}catch{A.say('No se pudo eliminar la foto.')}pinta()},
 async ftPdf(){const c=caso(),l=await todas(c.fk);A.abre('Crear PDF',`<p class="m">Quite la marca a las fotos que no quiera incluir.</p><ul>${l.map((f,i)=>`<li><label class="c"><input type="checkbox" id="fp${i}" data-fp="${f.id}" checked><img src="${f.mini?enlace(f.mini):'data:,'}" alt="" style="width:44px;height:56px;object-fit:cover;border-radius:4px"><span>${E(pie(f))}${f.nota?`<br><small>${E(f.nota)}</small>`:''}</span></label></li>`).join('')}</ul>`,'Crear PDF',()=>{const s=new Set([...A.D.querySelectorAll('[data-fp]:checked')].map(x=>x.dataset.fp)),sl=l.filter(f=>s.has(f.id));if(!sl.length)return A.say('No marcó ninguna foto.');
   const nom=('Fotos '+(/\d/.test(c.exp)?c.exp:c.cliente)).replace(/[^\p{L}\p{N} ._-]+/gu,'-').slice(0,80)+'.pdf';
   Promise.all(sl.map(f=>una(f.id))).then(z=>{const e=z.filter(f=>f?.foto);if(e.length<sl.length)throw Error('baja');return hazPdf(e).then(b=>[b,e])}).then(([b,e])=>{pdf=new File([b],nom,{type:'application/pdf'});let sh=false;try{sh=navigator.canShare?.({files:[pdf]})}catch{}

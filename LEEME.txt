@@ -1,4 +1,4 @@
-ABOGADOS POR VOZ (versión 1.2, de prueba)
+ABOGADOS POR VOZ (versión 1.3, de prueba)
 
 CÓMO PUBLICARLA EN GITHUB PAGES
 1. El repositorio debe ser público (Settings > General > Change visibility),
@@ -35,12 +35,32 @@ CUENTAS
 1. Cada abogado toca "Crear una cuenta" y escribe su contraseña.
 2. Al administrador le llega un aviso y la acepta en Admin. > Abogados.
 3. Cada quien ve solo sus casos. Para trabajar con un colega: abra el
-   caso, toque "Compartir" y escriba el correo de él. Los honorarios no
-   se comparten.
+   caso, toque "Compartir" y escriba el correo de él. A él le sale la
+   invitación en "Hoy" y decide si la acepta. Los honorarios no se
+   comparten.
 Los datos quedan cifrados en el teléfono y con copia en la nube. Sin
 Internet se puede seguir trabajando; los cambios suben al volver la señal.
 Si olvida la contraseña, el administrador le pone otra.
 El dueño del servidor de Supabase podría leer lo guardado en la nube.
+
+SEGURIDAD
+- Verificación en dos pasos: el administrador la activa en Admin. >
+  Cuenta. Necesita una aplicación de códigos, como Google Authenticator.
+  Anote la clave en papel: sin ella y sin el teléfono hay que quitar la
+  verificación desde Supabase.
+- Recuperar: cada caso guarda copias de sus cambios por 30 días, en
+  "Recuperar información". Los casos eliminados están en Admin. > Cuenta.
+- Lo que hace el administrador queda anotado en Admin. > Abogados.
+- Los límites de espacio por abogado están en la tabla "limites".
+- Falta un dominio propio: mientras la app esté en juceas.github.io,
+  comparte dirección con sus otras apps.
+
+FERIADOS Y PLAZOS
+Jueves y Viernes Santo y la Semana Morazánica (miércoles a viernes, desde
+el primer miércoles de octubre) salen solos cada año. Agregue en Agenda los
+asuetos que declare la Corte Suprema.
+En materia penal, o si el caso no tiene materia, la app no supone cómo se
+cuentan los días: el abogado lo escoge.
 
 MEMBRESÍA
 Al aceptar una cuenta empieza la prueba gratis. Después se paga por mes:
@@ -97,7 +117,7 @@ término ~ otras formas de decirlo | definición
 
 SI CAMBIA ALGÚN ARCHIVO
 Suba también service-worker.js con un número de versión nuevo en la
-primera línea (abogados-v1.3). Si no, el teléfono seguirá con la anterior.
+primera línea (abogados-v1.4). Si no, el teléfono seguirá con la anterior.
 
 COMPONENTES DE TERCEROS
 Motor de voz: vosk-browser 0.0.8 (licencia Apache 2.0).
