@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prototipo app para abogados</title>
-<meta name="claude:search" content="Prototipo interactivo en español de una app móvil para que abogados lleven sus casos legales. Permite buscar y crear casos, ver la ficha con bitácora y pruebas, calcular plazos en días hábiles, revisar la agenda y controlar honorarios y gastos. Se maneja tocando, escribiendo órdenes o con la voz. Color vino con marcador amarillo y barra de navegación inferior. Gestor de expedientes o agenda jurídica con datos inventados.">
+<meta name="claude:search" content="Prototipo interactivo en español de una app móvil para que abogados lleven sus casos legales. Permite buscar y crear casos, ver la ficha con bitácora y pruebas, calcular plazos en días hábiles, revisar la agenda, controlar honorarios y consultar un glosario legal con cientos de términos. Se maneja tocando, escribiendo órdenes o con la voz. Color vino con marcador amarillo y barra de navegación inferior. Gestor de expedientes o agenda jurídica con datos inventados.">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="iconos/192.png"><meta name="theme-color" content="#7a1233">
 <style>
 @font-face{font-family:"Libre Franklin";font-weight:400;font-display:swap;src:url(fuentes/400.woff2)}@font-face{font-family:"Libre Franklin";font-weight:600;font-display:swap;src:url(fuentes/600.woff2)}@font-face{font-family:"Libre Franklin";font-weight:800;font-display:swap;src:url(fuentes/800.woff2)}
@@ -27,20 +27,20 @@ header small{color:#ffd3df}header h1{margin-top:2px;overflow-wrap:anywhere}
 header button{color:#fff;font-weight:600;padding:0 12px 0 0}
 main{overflow-y:auto;padding:20px max(16px,calc(50vw - 360px)) 40px}
 main:focus{outline:0}
-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg);padding:4px max(4px,calc(50vw - 360px)) 6px}
-nav button{font-size:14px;font-weight:600;color:var(--mut);display:grid;justify-items:center;gap:2px;padding:6px 0}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg);padding:4px max(4px,calc(50vw - 360px)) 6px}
+nav button{font-size:13px;font-weight:600;color:var(--mut);display:grid;justify-items:center;gap:2px;padding:6px 0}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 nav [aria-current=page]{color:var(--lnk)}nav [aria-current=page] svg{fill:var(--soft)}
 section{margin-bottom:30px}section>h2{margin-bottom:8px}
 .big{background:var(--soft);padding:20px;border-radius:10px;display:grid;gap:10px}
 .big b{font-size:44px;line-height:1;font-weight:800;color:var(--lnk)}
-ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line);padding:12px 0}
+li p{white-space:pre-line}summary{cursor:pointer;min-height:44px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:600}summary small{font-weight:400;flex:none}details p{padding:0 0 10px}ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line);padding:12px 0}
 li>button.go{display:block;width:100%;text-align:left;padding:0}
 .ev{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 8px;align-items:center}
 .ev input{width:24px;height:24px;margin:10px;accent-color:#7a1233}.ev button.go{text-align:left;padding:0}.ok h3{text-decoration:line-through;color:var(--mut)}
 .scroll{overflow-x:auto;display:flex;gap:8px;padding:4px 4px 10px;margin:0 -4px}.scroll button{flex:none;background:var(--soft);padding:0 16px;font-weight:600;font-size:15px}.scroll [aria-pressed=true]{background:var(--vino);color:#fff}
 dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);margin:0}dt,dd{margin:0;padding:10px 8px 10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}dt{color:var(--mut);font-size:14px}
-label{display:grid;gap:4px;font-weight:600;font-size:15px}label input:not([type=checkbox]),select,textarea,#q{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);font-size:16px;font-weight:400}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}label input:not([type=checkbox]),select,textarea,#q,#gq{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);font-size:16px;font-weight:400}
 textarea{min-height:80px}label.c{display:flex;gap:10px;align-items:center;min-height:44px}label.c input{width:24px;height:24px;flex:none;accent-color:#7a1233}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;margin:8px 0 16px}.cal span{font-size:13px;color:var(--mut)}.cal button{padding:0}.cal .in{background:var(--soft)}.cal .has{background:var(--mark);color:#26060f;font-weight:800}.cal .hoy{box-shadow:inset 0 0 0 2px var(--lnk)}.cal .fer{color:var(--mut);text-decoration:line-through}.cal [aria-pressed=true]{background:var(--vino);color:#fff}
 .bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:light-dark(#7a1233,#ff9db8)}
@@ -56,6 +56,8 @@ form{display:grid;gap:14px}.two{display:grid;grid-template-columns:repeat(2,minm
 <div id="app"><header id="top"></header><main id="m" tabindex="-1"></main><nav id="nav" aria-label="Principal"></nav></div>
 <dialog id="d" aria-labelledby="dt"></dialog>
 <div id="toast" role="status" hidden></div>
+<datalist id="dl"></datalist>
+<script src="terminos.js"></script>
 <script>{
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const L=n=>'L '+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
@@ -73,6 +75,8 @@ Laboral:['Puesto','Fecha de ingreso','Fecha de salida','Salario mensual','Motivo
 Administrativo:['Institución','Número de resolución','Fecha de notificación','Recursos presentados'],
 Notarial:['Tipo de acto','Comparecientes','Número de escritura','Matrícula del inmueble','Estado en el Registro'],
 Constitucional:['Tipo de garantía','Autoridad recurrida','Acto reclamado','Derecho violado']};
+// Glosario: un solo listado con materia, término, otras formas y definición
+const GLO=[...Object.entries(window.GLOSARIO).flatMap(([m,x])=>x.trim().split('\n').map(l=>{const[a,d]=l.split('|'),[t,o]=a.split(' ~ ');return{m,t:t.trim(),alt:o?o.split(',').map(q=>q.trim()):[],d}})),...window.DELITOS.split(';').map(l=>{const k=l.lastIndexOf(' ');return{m:'Delitos',t:l.slice(0,k),alt:[],d:`Delito del artículo ${l.slice(k+1)} del Código Penal, Decreto 130-2017.`}})].sort((a,b)=>a.t.localeCompare(b.t,'es'));
 const PAP=['Demandante','Demandado','Imputado','Víctima','Solicitante'],ETA=['Preparación','Demanda presentada','Contestación','Audiencia','Sentencia','Recurso','Ejecución','Cerrado'];
 let S;
 const habil=s=>{const w=D(s).getDay();return w&&w<6&&!S.fer.includes(s.slice(5))};
@@ -87,7 +91,7 @@ const seed=()=>{
  {id:3,nombre:'Defensa de Carlos Mejía',materia:'Penal',papel:'Imputado',cliente:'Carlos Mejía',tel:'5550-0103',contra:'Ministerio Público',exp:'EJEMPLO-0003',juz:'Juzgado de Letras Penal, Juticalpa',eta:'Audiencia',hechos:'Audiencia inicial celebrada. Medidas distintas a la prisión.',x:{'Delito':'Daños','Medida cautelar':'Presentación periódica','Vencimiento de la medida':F(add(h,60),{dateStyle:'long'})},
   bit:[{f:add(h,-6),t:'El juez dictó auto con medidas.'}],ev:[{id:4,tipo:'Audiencia',t:'Audiencia preliminar',f:b(7),h:'10:30'},{id:5,tipo:'Plazo',t:'Revisión de la medida cautelar',f:b(9),a:'CPP 186'}],pru:[{t:'Video de la tienda',ok:0}],pact:45000,contrato:0,ab:[{f:add(h,-15),m:15000,r:'0118'}],pago:add(h,-2),gas:[]},
  {id:4,nombre:'Alimentos de los hermanos Paz',materia:'Familia',papel:'Demandante',cliente:'Rosa Paz',tel:'5550-0104',contra:'Julio Andino',exp:'',juz:'Juzgado de Familia, Juticalpa',eta:'Preparación',hechos:'Dos hijos. El padre no aporta desde hace ocho meses.',x:{'Tipo de asunto':'Alimentos'},bit:[{f:add(h,-1),t:'Primera entrevista con la clienta.'}],ev:[{id:6,tipo:'Plazo',t:'Presentar la demanda',f:b(5)}],pru:[{t:'Partidas de nacimiento',ok:1},{t:'Constancia de gastos escolares',ok:0}],pact:12000,contrato:0,ab:[],pago:add(h,8),gas:[]}]};
-let V={p:'hoy',id:0,tab:'Datos',q:'',f:'Todos',mes:hoy().slice(0,7),dia:''},prev=null,tt;
+let V={p:'hoy',id:0,tab:'Datos',q:'',f:'Todos',gq:'',gm:'Todos',gn:60,mes:hoy().slice(0,7),dia:''},prev=null,tt;
 const KEY='proto-abogados-v1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 seed();try{const o=JSON.parse(localStorage.getItem(KEY));if(o?.v==1)S=o}catch{}
 const C=id=>S.casos.find(c=>c.id==id),ab=c=>c.ab.reduce((a,x)=>a+x.m,0),gs=c=>c.gas.reduce((a,x)=>a+x.m,0);
@@ -103,7 +107,7 @@ hoy(){const p=evs().filter(e=>!e.ok),a=p.find(e=>e.tipo=='Audiencia'&&dif(e.f)>=
  `<section class="big">${a?`<div class="r sp"><h2>Próxima audiencia</h2><span class="k">${cuando(a.f)}</span></div><b>${E(a.h||'Sin hora')}</b><div><h3>${E(a.t)}</h3><p>${E(a.c.nombre)}</p><p class="m">${F(a.f)}, ${E(a.c.juz)}</p></div><div class="r"><button class="b" data-a="caso" data-id="${a.c.id}">Abrir caso</button>${wa(a.c,a)}</div>`:'<h2>No hay audiencias pendientes</h2>'}</section>
  <section><h2>Plazos por vencer</h2><ul>${v.map(e=>evLi(e,e.c)).join('')||vac('Todo está al día.')}</ul></section>
  <section><h2>Pagos atrasados</h2><ul>${atr().map(c=>`<li><button class="go" data-a="caso" data-id="${c.id}" data-tab="Dinero"><span class="r sp"><h3>${E(c.cliente)}</h3><b>${L(c.pact-ab(c))}</b></span><span class="m">Saldo pendiente. Debía abonar el ${F(c.pago)}</span></button></li>`).join('')||vac('Nadie está atrasado.')}</ul></section>
- <p class="m">Prototipo con personas y casos inventados. No escriba casos reales: lo que agregue queda sin cifrar en este teléfono. Versión 0.3</p><button class="g" data-a="reset" style="margin-top:10px">Volver a los datos de ejemplo</button>`]},
+ <p class="m">Prototipo con personas y casos inventados. No escriba casos reales: lo que agregue queda sin cifrar en este teléfono. Versión 0.4</p><button class="g" data-a="reset" style="margin-top:10px">Volver a los datos de ejemplo</button>`]},
 casos(){return[`<div class="r sp"><h1>Casos</h1><button data-a="nuevo" style="background:#fff;color:#7a1233;padding:0 16px">Nuevo caso</button></div>`,
  `<input id="q" type="search" placeholder="Cliente, expediente o parte contraria" aria-label="Buscar casos" value="${E(V.q)}"><div class="scroll" style="margin-top:12px">${['Todos',...Object.keys(MAT)].map(m=>`<button data-a="fil" data-v="${m}" aria-pressed="${V.f==m}">${m}</button>`).join('')}</div><ul id="lis">${lista()}</ul>`]},
 caso(){const c=C(V.id),T=['Datos','Bitácora','Plazos','Pruebas','Dinero'];let h='';
@@ -119,12 +123,15 @@ agenda(){const [y,m]=V.mes.split('-').map(Number),n=new Date(y,m,0).getDate(),o=
  return['<h1>Agenda</h1>',`<div class="r sp"><button class="g" data-a="mes" data-n="-1" aria-label="Mes anterior">‹</button><h2>${F(V.mes+'-01',{month:'long',year:'numeric'})}</h2><button class="g" data-a="mes" data-n="1" aria-label="Mes siguiente">›</button></div><div class="cal">${['lun','mar','mié','jue','vie','sáb','dom'].map(d=>`<span>${d}</span>`).join('')+g}</div>
  <section><h2>${V.dia?F(V.dia,{weekday:'long',day:'numeric',month:'long'}):'Todo el mes'}</h2><ul>${l.map(e=>evLi(e,e.c)).join('')||vac('No hay audiencias ni plazos.')}</ul></section>
  <section><h2>Feriados</h2><p class="m">Los días hábiles se cuentan sin sábados, domingos ni estas fechas. Agregue Semana Santa y los asuetos judiciales de cada año.</p><div class="r" style="margin:10px 0">${[...S.fer].sort().map(f=>`<button class="g" data-a="qf" data-v="${f}" aria-label="Quitar feriado ${f}">${F('2024-'+f,{day:'numeric',month:'short'})} ×</button>`).join('')}</div><button class="b" data-a="f-fer">Agregar feriado</button></section>`]},
+glo(){return[`<small>${GLO.length} términos para dictar y consultar</small><h1>Glosario legal</h1>`,`<input id="gq" type="search" placeholder="Buscar un término" aria-label="Buscar un término" value="${E(V.gq)}"><div class="scroll" style="margin-top:12px">${['Todos','Delitos',...Object.keys(window.GLOSARIO)].map(m=>`<button data-a="gm" data-v="${m}" aria-pressed="${V.gm==m}">${m}</button>`).join('')}</div><div id="gl">${glos()}</div><p class="m" style="margin-top:20px">Definiciones cortas de consulta. No sustituyen la ley y falta que un abogado las revise. Los artículos siguen el Código Penal publicado en 2019; hay reformas posteriores.</p>`]},
 dinero(){const t=S.casos.reduce((a,c)=>a+c.pact-ab(c),0);return[`<small>Por cobrar en ${S.casos.length} casos</small><h1>${L(t)}</h1>`,`<ul>${S.casos.map(c=>`<li><button class="go" data-a="caso" data-id="${c.id}" data-tab="Dinero"><h3>${E(c.cliente)}</h3>${dinero(c)}</button></li>`).join('')}</ul>`]}};
+function glos(){const n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),q=n(V.gq.trim());let l=GLO.filter(g=>(V.gm=='Todos'||g.m==V.gm)&&(!q||n([g.t,...g.alt].join(' ')).includes(q)));if(q){const p=g=>{const t=n(g.t);return t==q||g.alt.some(a=>n(a)==q)?0:t.startsWith(q)?1:2};l.sort((a,b)=>p(a)-p(b))}
+ return`<ul>${l.slice(0,V.gn).map((g,i)=>`<li style="padding:4px 0"><details ${q&&i==0?'open':''}><summary><span>${E(g.t)}</span><small>${g.m}</small></summary><p>${E(g.d)}${g.alt.length?`<br><small>También: ${E(g.alt.join(', '))}</small>`:''}</p></details></li>`).join('')||vac('No está en el glosario.')}</ul>${l.length>V.gn?`<button class="g" data-a="gmas">Mostrar más (${l.length-V.gn})</button>`:''}`}
 function dinero(c){const a=ab(c),s=c.pact-a;return`<div class="bar"><i style="width:${c.pact?Math.min(100,a/c.pact*100):0}%"></i></div><div class="r sp"><span class="m">${L(a)} abonados de ${L(c.pact)}</span><b>${s>0?'Saldo '+L(s):'Pagado'}</b></div><div class="r">${c.contrato?'<small>Contrato firmado</small>':'<span class="k">Falta contrato firmado</span>'}${s>0&&c.pago?`<span class="${dif(c.pago)<0?'k':'m'}">Próximo abono: ${F(c.pago)}</span>`:''}</div>`}
 function wa(c,e){const t=`Buen día, ${c.cliente}. Le recuerdo su audiencia el ${F(e.f,{weekday:'long',day:'numeric',month:'long'})}${e.h?' a las '+e.h:''}, en ${c.juz}. Por favor llegue 30 minutos antes.`;return`<a class="g" style="border-radius:8px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">Recordar por WhatsApp</a>`}
 function lista(){const n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),l=S.casos.filter(c=>(V.f=='Todos'||c.materia==V.f)&&n([c.nombre,c.cliente,c.contra,c.exp].join(' ')).includes(n(V.q)));
  return l.map(c=>{const e=c.ev.filter(e=>!e.ok).sort((a,b)=>a.f.localeCompare(b.f))[0];return`<li><button class="go" data-a="caso" data-id="${c.id}"><span class="r sp"><h3>${E(c.nombre)}</h3>${e?`<span class="${dif(e.f)<=3?'k':'m'}">${cuando(e.f)}</span>`:''}</span><span class="m">${c.materia}, ${E(c.eta.toLowerCase())}<br>${c.exp?'Exp. '+E(c.exp):'Sin número de expediente'}</span></button></li>`}).join('')||vac('No hay casos con esa búsqueda.')}
-const N=[['hoy','Hoy','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['casos','Casos','<path d="M3 6h7l2 3h9v10H3z"/>'],['agenda','Agenda','<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>'],['dinero','Honorarios','<path d="M3 6h18v12H3z"/><circle cx="12" cy="12" r="2.5"/>']];
+const N=[['hoy','Hoy','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['casos','Casos','<path d="M3 6h7l2 3h9v10H3z"/>'],['agenda','Agenda','<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>'],['glo','Glosario','<path d="M4 5a3 3 0 0 1 3-2h13v16H7a3 3 0 0 0-3 2zM8 8h8M8 12h6"/>'],['dinero','Cobros','<path d="M3 6h18v12H3z"/><circle cx="12" cy="12" r="2.5"/>']];
 function draw(top){if(V.p=='caso'&&!C(V.id))V.p='casos';const [a,b]=P[V.p]();$('top').innerHTML=a;$('m').innerHTML=b;$('nav').innerHTML=N.map(([p,t,s])=>`<button data-a="ir" data-p="${p}" ${V.p==p||(V.p=='caso'&&p=='casos')?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${s}</svg>${t}</button>`).join('');if(top)$('m').scrollTop=0}
 // Formularios
 let onS;const inp=(id,t,o='')=>`<label for="${id}">${t}<input id="${id}" ${o}></label>`,sel=(id,t,a,v)=>`<label for="${id}">${t}<select id="${id}">${a.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')}</select></label>`,val=i=>$(i).value.trim();
@@ -134,10 +141,10 @@ function fCaso(c){const n=!c;c=c||{materia:'Civil',papel:'Demandante',eta:'Prepa
  abre(n?'Nuevo caso':'Editar caso',inp('nom','Nombre corto del caso',`required value="${E(c.nombre)}"`)+`<div class="two">${sel('mat','Materia',Object.keys(MAT),c.materia)+sel('pap','Papel del cliente',PAP,c.papel)}</div>`+inp('cli','Cliente',`required value="${E(c.cliente)}"`)+'<div id="conf" role="alert"></div>'+inp('tel','Teléfono o WhatsApp',`type="tel" required value="${E(c.tel)}"`)+inp('con','Parte contraria',`value="${E(c.contra)}"`)+inp('exp','Número de expediente',`value="${E(c.exp)}"`)+inp('juz','Juzgado',`value="${E(c.juz)}"`)+sel('eta','Etapa',ETA,c.eta)+`<label for="hec">Resumen de hechos<textarea id="hec">${E(c.hechos)}</textarea></label><h3 id="mt"></h3><div id="cam" style="display:grid;gap:14px"></div>`+inp('pac','Honorarios pactados (L)',`type="number" min="0" step="0.01" value="${c.pact||''}"`)+inp('pag','Fecha del próximo abono',`type="date" value="${E(c.pago)}"`)+`<label class="c"><input type="checkbox" id="ctr" ${c.contrato?'checked':''}>Contrato de honorarios firmado</label>`,n?'Crear caso':'Guardar cambios',()=>{
   const o={nombre:val('nom'),materia:val('mat'),papel:val('pap'),cliente:val('cli'),tel:val('tel'),contra:val('con'),exp:val('exp'),juz:val('juz'),eta:val('eta'),hechos:val('hec'),pact:+val('pac')||0,pago:val('pag'),contrato:$('ctr').checked?1:0,x:{...x}};
   cambia(n?'Caso creado':'Cambios guardados',()=>{if(n){const id=++S.n;S.casos.unshift({id,...o,bit:[{f:hoy(),t:'Se abrió el caso.'}],ev:[],pru:[],ab:[],gas:[]});V={...V,p:'caso',id,tab:'Datos'}}else Object.assign(C(c.id),o)})});
- const cam=()=>{const m=val('mat');$('mt').textContent='Datos de materia '+m.toLowerCase();$('cam').innerHTML=MAT[m].map((k,i)=>inp('x'+i,k,`data-k="${k}" value="${E(x[k])}"`)).join('')};cam();$('mat').onchange=cam;$('cam').oninput=e=>x[e.target.dataset.k]=e.target.value;
+ const cam=()=>{const m=val('mat');$('mt').textContent='Datos de materia '+m.toLowerCase();$('cam').innerHTML=MAT[m].map((k,i)=>inp('x'+i,k,`${k=='Delito'?'list="dl" ':''}data-k="${k}" value="${E(x[k])}"`)).join('')};cam();$('mat').onchange=cam;$('cam').oninput=e=>x[e.target.dataset.k]=e.target.value;
  const nz=s=>(s||'').trim().toLowerCase(),rev=()=>{const h=S.casos.find(o=>o.id!=c.id&&((nz(val('cli'))&&nz(o.contra)==nz(val('cli')))||(nz(val('con'))&&nz(o.cliente)==nz(val('con')))));$('conf').textContent=h?`Posible conflicto de interés: revise el caso «${h.nombre}».`:''};$('cli').oninput=$('con').oninput=rev}
 const A={
-ir(e){V.p=e.p;V.dia='';draw(1)},tab(e){V.tab=e.v;draw()},fil(e){V.f=e.v;draw()},caso(e){V={...V,p:'caso',id:+e.id,tab:e.tab||'Datos'};draw(1)},
+ir(e){V.p=e.p;V.dia='';draw(1)},tab(e){V.tab=e.v;draw()},fil(e){V.f=e.v;draw()},gm(e){V.gm=e.v;V.gn=60;draw(1)},gmas(){V.gn+=100;$('gl').innerHTML=glos()},caso(e){V={...V,p:'caso',id:+e.id,tab:e.tab||'Datos'};draw(1)},
 mes(e){const [y,m]=V.mes.split('-').map(Number);V.mes=iso(new Date(y,m-1+ +e.n,1)).slice(0,7);V.dia='';draw()},dia(e){V.dia=V.dia==e.v?'':e.v;draw()},
 undo(){if(prev){S=JSON.parse(prev);prev=null;save();draw();say('Cambio deshecho')}},cerrar(){$('d').close()},
 reset(){cambia('Datos de ejemplo restaurados',seed)},nuevo(){fCaso()},editar(){fCaso(C(V.id))},
@@ -153,9 +160,10 @@ qf(e){cambia('Feriado quitado',()=>S.fer=S.fer.filter(f=>f!=e.v))},
 'f-gas'(){abre('Anotar movimiento',sel('ti','Tipo',['Gasto pagado','Fondo recibido del cliente'])+inp('tx','Descripción','required')+num('mo','Monto (L)')+inp('fe','Fecha',`type="date" required value="${hoy()}"`),'Guardar',()=>{const b={f:val('fe'),t:val('tx'),m:+val('mo')*(val('ti')=='Gasto pagado'?-1:1)};cambia('Movimiento anotado',()=>C(V.id).gas.push(b))})}};
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)A[b.dataset.a](b.dataset)});
 document.addEventListener('change',e=>{const d=e.target.dataset,k=e.target.checked?1:0;if(d.a=='ok')cambia(k?'Marcado como cumplido':'Marcado como pendiente',()=>C(d.c).ev.find(x=>x.id==d.e).ok=k);if(d.a=='pru')cambia('Prueba actualizada',()=>C(V.id).pru[d.i].ok=k)});
-document.addEventListener('input',e=>{if(e.target.id=='q'){V.q=e.target.value;$('lis').innerHTML=lista()}});
+document.addEventListener('input',e=>{if(e.target.id=='gq'){V.gq=e.target.value;V.gn=60;$('gl').innerHTML=glos()}if(e.target.id=='q'){V.q=e.target.value;$('lis').innerHTML=lista()}});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!='fo')return;const f=onS;f();$('d').close()});
-window.APP={get S(){return S},get V(){return V},A,C,D:$('d'),hoy,add,dif,F,L,ab,evs};
-const ini=d=>{if(d?.V)V=d.V;draw()};window.claude?.hot?.snapshot?.(()=>({V}));
+$('dl').innerHTML=GLO.filter(g=>g.m=='Delitos').map(g=>`<option value="${E(g.t)}">`).join('');
+window.APP={GLO,get S(){return S},get V(){return V},A,C,D:$('d'),hoy,add,dif,F,L,ab,evs};
+const ini=d=>{if(d?.V)V={...V,...d.V};draw()};window.claude?.hot?.snapshot?.(()=>({V}));
 window.claude?.hot?.ready?window.claude.hot.ready(ini):ini(window.claude?.hot?.data);
 }</script><script src="voz.js"></script></body></html>
