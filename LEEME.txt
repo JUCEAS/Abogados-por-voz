@@ -1,4 +1,4 @@
-ABOGADOS POR VOZ (versión 1.1, de prueba)
+ABOGADOS POR VOZ (versión 1.2, de prueba)
 
 CÓMO PUBLICARLA EN GITHUB PAGES
 1. El repositorio debe ser público (Settings > General > Change visibility),
@@ -68,10 +68,24 @@ Al tocar una foto puede acercarla, girarla y anotar el folio.
 Las fotos tienen copia en la nube. Confirme con el juzgado si permite
 fotografiar los libros.
 
-SEGUIMIENTOS
-Cada caso guarda sus fechas de seguimiento. Salen en Hoy y en Agenda.
-La app no suena sola: abra la fecha y toque "Poner aviso en Google
-Calendar" si quiere que el teléfono le avise.
+MI DÍA Y AGENDA
+"Hoy" muestra lo atrasado, lo de hoy, lo de mañana y los próximos 7 días.
+Al tocar la casilla se tacha. "Agregar pendiente" es para lo que no
+pertenece a un caso.
+Al crear un caso o cumplir una audiencia, la app pregunta la próxima
+fecha. Si no se sabe, queda una revisión a los 15 días.
+El inicio del proceso y el próximo pago salen solos en la Agenda.
+
+AVISOS DE LA AGENDA
+- La noche anterior y la mañana del mismo día, a la hora que escoja en
+  Admin. > Cuenta.
+- 2 horas antes de cada audiencia y 3 días antes de un plazo.
+- Si hay audiencia o algo importante y no toca "Enterado", el de la noche
+  se repite 2 horas después.
+Necesitan Internet y solo saben lo que ya se subió a la nube.
+El tono se cambia en los ajustes del teléfono; una app web no puede traer
+su propio sonido. "Alarma en mi calendario" sirve de respaldo.
+Son una ayuda: el abogado siempre debe revisar su agenda.
 
 MATERIAS
 En Casos toque "Crear o editar materias". Las materias que cree quedan
@@ -83,7 +97,7 @@ término ~ otras formas de decirlo | definición
 
 SI CAMBIA ALGÚN ARCHIVO
 Suba también service-worker.js con un número de versión nuevo en la
-primera línea (abogados-v1.2). Si no, el teléfono seguirá con la anterior.
+primera línea (abogados-v1.3). Si no, el teléfono seguirá con la anterior.
 
 COMPONENTES DE TERCEROS
 Motor de voz: vosk-browser 0.0.8 (licencia Apache 2.0).
