@@ -41,7 +41,7 @@ const lee=async f=>{try{return await createImageBitmap(f,{imageOrientation:'from
 const jpg=(im,lado,cal,giro)=>new Promise((ok,no)=>{const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,k=Math.min(1,lado/Math.max(w,h)),c=document.createElement('canvas'),W=Math.round(w*k),H=Math.round(h*k);c.width=giro?H:W;c.height=giro?W:H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';if(giro){x.translate(H,0);x.rotate(Math.PI/2)}x.drawImage(im,0,0,W,H);c.toBlob(b=>b?ok({b,w:c.width,h:c.height}):no(Error('jpg')),'image/jpeg',cal)});
 const prepara=async(f,giro)=>{const im=await lee(f),g=await jpg(im,LADO,giro?.9:CAL,giro),m=await jpg(im,MINI,.7,giro);im.close?.();return{foto:g.b,w:g.w,h:g.h,mini:m.b}};
 
-async function guarda(l){const c=caso();if(!c||!l.length)return;const k=c.fk,lib=(libro[k]||'').trim();let bien=0,mal='';
+async function guarda(l){const c=caso();if(!c||!l.length||!Q.libre())return;const k=c.fk,lib=(libro[k]||'').trim();let bien=0,mal='';
 
  for(let i=0;i<l.length;i++){ocupado=l.length>1?`Guardando foto ${i+1} de ${l.length}…`:'Guardando la foto…';estado();
   let p;try{p=await prepara(l[i])}catch{mal='Una foto no se pudo abrir. Use fotos JPG o PNG.';continue}
@@ -63,7 +63,7 @@ async function pinta(){const c=caso();if(!c||A.V.tab!='Fotos'||!$('ft-l'))return
 
 // Ver una foto: acercar, girar, anotar folio, pasar a la siguiente
 const cambios=()=>{if(!ver||!$('fv-fol'))return null;const v=i=>$(i).value.trim(),n={folio:v('fv-fol'),nota:v('fv-not'),libro:v('fv-lib')};return['folio','nota','libro'].some(k=>n[k]!=ver[k])?{...ver,...n}:null};
-const guardaVer=async()=>{const n=cambios();if(!n)return;try{await pon(n);A.say('Foto actualizada')}catch{A.say('No se pudieron guardar los cambios.')}pinta()};
+const guardaVer=async()=>{const n=cambios();if(!n||!Q.libre())return;try{await pon(n);A.say('Foto actualizada')}catch{A.say('No se pudieron guardar los cambios.')}pinta()};
 async function muestra(id){const f=await una(id);if(!f)return;if(!f.foto)return A.say('Esta foto todavía se está bajando. Hace falta Internet.');const l=await todas(f.caso),i=l.findIndex(x=>x.id==id);if(A.D.open)A.D.close();ver=f;const u=enlace(f.foto);
  A.abre(`Foto ${i+1} de ${l.length}`,`<div id="fv" tabindex="0" role="group" aria-label="Foto de la página"><img id="fv-i" src="${u}" alt="${E(pie(f))}"></div><div class="r"><button class="g" type="button" data-a="ftVer" data-id="${l[i-1]?.id}" ${i?'':'disabled'}>Anterior</button><button class="g" type="button" data-a="ftVer" data-id="${l[i+1]?.id}" ${i<l.length-1?'':'disabled'}>Siguiente</button><button class="g" type="button" data-a="ftZoom" id="fv-z">Acercar</button><button class="g" type="button" data-a="ftGira">Girar</button></div>
  <label for="fv-fol">Folio o página<input id="fv-fol" maxlength="20" value="${E(f.folio)}" autocomplete="off"></label><label for="fv-lib">Libro o tomo<input id="fv-lib" maxlength="60" list="ft-libs" value="${E(f.libro)}" autocomplete="off"></label><label for="fv-not">Nota<input id="fv-not" maxlength="200" value="${E(f.nota)}"></label><p class="m">Tomada o agregada el ${A.F(f.f,{dateStyle:'long'})}.</p><div><button class="g" type="button" data-a="ftQuita" id="fv-q">Eliminar foto</button></div>`,'Guardar',()=>{guardaVer()});
@@ -83,10 +83,10 @@ async function hazPdf(l){const cod=new TextEncoder,tr=[],pos=[];let n=0;const me
  return new Blob(tr,{type:'application/pdf'})}
 
 Object.assign(A.A,{
-ftCam(){$('ft-c').click()},ftGal(){$('ft-g').click()},
+ftCam(){if(Q.libre())$('ft-c').click()},ftGal(){if(Q.libre())$('ft-g').click()},
 async ftVer(d){await guardaVer();ver=null;await muestra(d.id)},ftZoom(){acerca()},
-async ftGira(){const n=cambios()||ver,b=document.querySelector('[data-a=ftGira]');if(b.disabled)return;b.disabled=true;try{const g={...n,...await prepara(n.foto,1)};await pon(g,1);ver=null;await muestra(g.id);pinta()}catch{b.disabled=false;A.say('No se pudo girar la foto.')}},
-async ftQuita(){const b=$('fv-q');if(!b.dataset.si){b.dataset.si=1;b.textContent='Sí, eliminar. No se puede deshacer';return}const id=ver.id;try{await quita(id);ver=null;A.D.close();A.say('Foto eliminada')}catch{A.say('No se pudo eliminar la foto.')}pinta()},
+async ftGira(){if(!Q.libre())return;const n=cambios()||ver,b=document.querySelector('[data-a=ftGira]');if(b.disabled)return;b.disabled=true;try{const g={...n,...await prepara(n.foto,1)};await pon(g,1);ver=null;await muestra(g.id);pinta()}catch{b.disabled=false;A.say('No se pudo girar la foto.')}},
+async ftQuita(){if(!Q.libre())return;const b=$('fv-q');if(!b.dataset.si){b.dataset.si=1;b.textContent='Sí, eliminar. No se puede deshacer';return}const id=ver.id;try{await quita(id);ver=null;A.D.close();A.say('Foto eliminada')}catch{A.say('No se pudo eliminar la foto.')}pinta()},
 async ftPdf(){const c=caso(),l=await todas(c.fk);A.abre('Crear PDF',`<p class="m">Quite la marca a las fotos que no quiera incluir.</p><ul>${l.map((f,i)=>`<li><label class="c"><input type="checkbox" id="fp${i}" data-fp="${f.id}" checked><img src="${f.mini?enlace(f.mini):'data:,'}" alt="" style="width:44px;height:56px;object-fit:cover;border-radius:4px"><span>${E(pie(f))}${f.nota?`<br><small>${E(f.nota)}</small>`:''}</span></label></li>`).join('')}</ul>`,'Crear PDF',()=>{const s=new Set([...A.D.querySelectorAll('[data-fp]:checked')].map(x=>x.dataset.fp)),sl=l.filter(f=>s.has(f.id));if(!sl.length)return A.say('No marcó ninguna foto.');
   const nom=('Fotos '+(/\d/.test(c.exp)?c.exp:c.cliente)).replace(/[^\p{L}\p{N} ._-]+/gu,'-').slice(0,80)+'.pdf';
   Promise.all(sl.map(f=>una(f.id))).then(z=>{const e=z.filter(f=>f?.foto);if(e.length<sl.length)throw Error('baja');return hazPdf(e).then(b=>[b,e])}).then(([b,e])=>{pdf=new File([b],nom,{type:'application/pdf'});let sh=false;try{sh=navigator.canShare?.({files:[pdf]})}catch{}
@@ -95,5 +95,5 @@ async ftComp(){try{await navigator.share({files:[pdf],title:pdf.name})}catch(e){
 document.addEventListener('change',e=>{if(e.target.id=='ft-c'||e.target.id=='ft-g'){const l=[...e.target.files];e.target.value='';guarda(l)}});
 document.addEventListener('input',e=>{if(e.target.id=='ft-lib'&&caso())libro[caso().fk]=e.target.value});
 
-const borra=A.A.borrar;A.A.borrar=async()=>{const k=caso().fk;let n=0;try{n=await cuenta(k)}catch{}const y=()=>{if(n)Q.borrar(k);borra()};if(!n)return y();A.abre('Eliminar caso',`<p>Este caso tiene ${n==1?'1 foto, que también se eliminará':n+' fotos, que también se eliminarán'}.</p>`,'Eliminar caso y fotos',y)};
-A.trasDibujar=pinta;window.FOTOS={vista,todas,cuenta,hazPdf,recibe,envia,trae,faltan,olvida,limpia,agrega:f=>pon(f,1)}}
+const borra=A.A.borrar;A.A.borrar=async()=>{const k=caso().fk;let n=0;try{n=await cuenta(k)}catch{}if(!Q.libre())return;const y=()=>{if(n)Q.borrar(k);borra()};if(!n)return y();A.abre('Eliminar caso',`<p>Este caso tiene ${n==1?'1 foto, que también se eliminará':n+' fotos, que también se eliminarán'}.</p>`,'Eliminar caso y fotos',y)};
+A.trasDibujar=pinta;window.FOTOS={vista,todas,cuenta,hazPdf,recibe,envia,trae,faltan,olvida,limpia,agrega:f=>pon(f,1),prepara}}

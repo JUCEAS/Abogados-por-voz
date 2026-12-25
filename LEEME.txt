@@ -1,4 +1,4 @@
-ABOGADOS POR VOZ (versión 1.0, de prueba)
+ABOGADOS POR VOZ (versión 1.1, de prueba)
 
 CÓMO PUBLICARLA EN GITHUB PAGES
 1. El repositorio debe ser público (Settings > General > Change visibility),
@@ -33,7 +33,7 @@ La app no emite recibos ni facturas: solo guarda el número.
 
 CUENTAS
 1. Cada abogado toca "Crear una cuenta" y escribe su contraseña.
-2. El administrador la aprueba en Admin. > Cuenta.
+2. Al administrador le llega un aviso y la acepta en Admin. > Abogados.
 3. Cada quien ve solo sus casos. Para trabajar con un colega: abra el
    caso, toque "Compartir" y escriba el correo de él. Los honorarios no
    se comparten.
@@ -41,6 +41,19 @@ Los datos quedan cifrados en el teléfono y con copia en la nube. Sin
 Internet se puede seguir trabajando; los cambios suben al volver la señal.
 Si olvida la contraseña, el administrador le pone otra.
 El dueño del servidor de Supabase podría leer lo guardado en la nube.
+
+MEMBRESÍA
+Al aceptar una cuenta empieza la prueba gratis. Después se paga por mes:
+el abogado envía la foto del comprobante en Admin. > Cuenta y el
+administrador la revisa en Admin. > Abogados.
+Pasados los días de gracia, la cuenta queda en solo lectura: se ven los
+casos, pero no se cambian. No se borra nada.
+El precio, los días de prueba y las cuentas bancarias se cambian en
+Admin. > Abogados > Precio y cobro.
+
+AVISOS
+Cada quien los activa en Admin. > Cuenta. En iPhone primero hay que
+instalar la app (Compartir > Agregar a inicio).
 
 CASO NUEVO
 Pide solo nombre, teléfono, número de expediente, juzgado e inicio del
@@ -70,7 +83,7 @@ término ~ otras formas de decirlo | definición
 
 SI CAMBIA ALGÚN ARCHIVO
 Suba también service-worker.js con un número de versión nuevo en la
-primera línea (abogados-v1.1). Si no, el teléfono seguirá con la anterior.
+primera línea (abogados-v1.2). Si no, el teléfono seguirá con la anterior.
 
 COMPONENTES DE TERCEROS
 Motor de voz: vosk-browser 0.0.8 (licencia Apache 2.0).
