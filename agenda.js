@@ -31,7 +31,7 @@ function proxima(id,cumplida){const c=A.C(id);if(!c||A.D.open||c.eta=='Cerrado')
 
 // Alarma en el calendario del teléfono, sin nombres del caso
 function ics(e){const z=n=>String(n).padStart(2,'0'),u=d=>d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate())+'T'+z(d.getUTCHours())+z(d.getUTCMinutes())+'00Z',t=e.tipo=='Pendiente'?'Pendiente de trabajo':e.tipo+' de un caso',d=e.h?new Date(e.f+'T'+e.h+':00-06:00'):null,al=x=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t,'TRIGGER:'+x,'END:VALARM'];
- return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Abogados por voz//ES','BEGIN:VEVENT','UID:'+e.id+'@abogados-por-voz','DTSTAMP:'+u(new Date),d?'DTSTART:'+u(d):'DTSTART;VALUE=DATE:'+e.f.replace(/-/g,''),d?'DTEND:'+u(new Date(+d+36e5)):'DTEND;VALUE=DATE:'+A.add(e.f,1).replace(/-/g,''),'SUMMARY:'+t,...al(d?'-P1D':'-PT6H'),...(d?al('-PT2H'):[]),'END:VEVENT','END:VCALENDAR',''].join('\r\n')}
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mi Bufete Digital//ES','BEGIN:VEVENT','UID:'+e.id+'@abogados-por-voz','DTSTAMP:'+u(new Date),d?'DTSTART:'+u(d):'DTSTART;VALUE=DATE:'+e.f.replace(/-/g,''),d?'DTEND:'+u(new Date(+d+36e5)):'DTEND;VALUE=DATE:'+A.add(e.f,1).replace(/-/g,''),'SUMMARY:'+t,...al(d?'-P1D':'-PT6H'),...(d?al('-PT2H'):[]),'END:VEVENT','END:VCALENDAR',''].join('\r\n')}
 
 const HN=['16:00','17:00','18:00','19:00','20:00','21:00'],HM=['05:00','05:30','06:00','06:30','07:00','08:00'];
 Object.assign(A.A,{

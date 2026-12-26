@@ -1,4 +1,7 @@
-ABOGADOS POR VOZ (versión 1.3, de prueba)
+MI BUFETE DIGITAL (versión 1.4, de prueba)
+Un producto de Colmena Digital HN. Antes se llamaba "Abogados por voz":
+el repositorio, la dirección y el proyecto de Supabase conservan ese
+nombre hasta que se compre el dominio.
 
 CÓMO PUBLICARLA EN GITHUB PAGES
 1. El repositorio debe ser público (Settings > General > Change visibility),
@@ -117,7 +120,7 @@ término ~ otras formas de decirlo | definición
 
 SI CAMBIA ALGÚN ARCHIVO
 Suba también service-worker.js con un número de versión nuevo en la
-primera línea (abogados-v1.4). Si no, el teléfono seguirá con la anterior.
+primera línea (abogados-v1.5). Si no, el teléfono seguirá con la anterior.
 
 COMPONENTES DE TERCEROS
 Motor de voz: vosk-browser 0.0.8 (licencia Apache 2.0).
